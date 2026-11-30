@@ -18,10 +18,12 @@ export const SCRIPT_NATALE = `(function(){try{var p=new Intl.DateTimeFormat('en-
 
 // Fiocchi: posizione orizzontale (%), durata e ritardo (s), dimensione (px).
 const FIOCCHI: Array<[number, number, number, number]> = [
-  [4, 14, 0, 10], [11, 18, 6, 7], [19, 12, 2, 12], [27, 20, 9, 8],
-  [35, 15, 4, 10], [43, 22, 12, 7], [51, 13, 1, 11], [59, 19, 7, 8],
-  [67, 16, 3, 12], [75, 21, 10, 7], [83, 14, 5, 10], [91, 18, 8, 8],
-  [97, 23, 13, 9], [8, 25, 15, 6], [47, 24, 17, 6], [71, 26, 19, 6],
+  [2, 14, 0, 16], [7, 19, 6, 11], [12, 12, 2, 20], [17, 21, 9, 13],
+  [22, 15, 4, 17], [27, 23, 12, 11], [32, 13, 1, 19], [37, 18, 7, 12],
+  [42, 16, 3, 22], [47, 22, 10, 12], [52, 14, 5, 17], [57, 19, 8, 13],
+  [62, 24, 13, 15], [67, 13, 11, 21], [72, 20, 15, 12], [77, 15, 2, 18],
+  [82, 22, 17, 11], [87, 17, 6, 20], [92, 12, 9, 14], [97, 21, 3, 16],
+  [5, 26, 19, 10], [35, 25, 14, 10], [65, 27, 21, 10], [90, 24, 16, 10],
 ]
 
 export function StrisciaNatale({ lang }: { lang: Lang }) {
@@ -69,6 +71,21 @@ export function NevicataNatale() {
           ❄
         </span>
       ))}
+    </div>
+  )
+}
+
+/** Fascia di auguri sopra il piè di pagina. */
+export function AuguriNatale({ lang }: { lang: Lang }) {
+  const en = lang === 'en'
+  return (
+    <div className="solo-natale auguri-natale text-center text-white">
+      <p className="text-xl sm:text-2xl font-extrabold">
+        <span aria-hidden="true">🎄 </span>{en ? 'Merry Christmas and Happy New Year from moesco' : 'Buon Natale e felice anno nuovo da moesco'}<span aria-hidden="true"> ✨</span>
+      </p>
+      <p className="text-sm text-amber-100/90 mt-1">
+        {en ? 'See you at the events of the holidays, around Trapani and in Palermo.' : 'Ci vediamo agli eventi delle feste, in provincia di Trapani e a Palermo.'}
+      </p>
     </div>
   )
 }

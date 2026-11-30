@@ -9,7 +9,7 @@ import FooterClient from "@/components/layout/FooterClient";
 import RegistraServiceWorker from "@/components/pwa/RegistraServiceWorker";
 import BannerInstallaApp from "@/components/pwa/BannerInstallaApp";
 import type { Lang } from "@/lib/i18n/strings";
-import { SCRIPT_NATALE, StrisciaNatale, NevicataNatale } from "@/components/layout/NataleDecorazioni";
+import { SCRIPT_NATALE, StrisciaNatale, NevicataNatale, AuguriNatale } from "@/components/layout/NataleDecorazioni";
 
 // ─── Struttura comune a tutte le pagine (html, menu, piè di pagina) ─────────
 // Il sito ha due layout radice:
@@ -113,6 +113,7 @@ export default function ShellSito({ lang, natalizio = false, children }: { lang:
           {natalizio && <StrisciaNatale lang={lang} />}
           <Navbar />
           <main id="contenuto-principale" tabIndex={-1} className="flex-1">{children}</main>
+          {natalizio && <AuguriNatale lang={lang} />}
           <FooterClient />
           <CookieBanner />
           <Analytics />
