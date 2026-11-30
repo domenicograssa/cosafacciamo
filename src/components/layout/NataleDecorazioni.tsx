@@ -3,7 +3,7 @@ import { localizzaPath } from '@/lib/i18n/lang-header'
 
 // ─── «Christmas edition» del sito ─────────────────────────────────────────
 // Striscia natalizia in cima, ghirlanda di luci sotto il menu e una leggera
-// nevicata. Si accende da sola dal 30 novembre al 5 gennaio (ora italiana)
+// nevicata. Si accende da sola dal 30 novembre al 6 gennaio (ora italiana)
 // e si spegne da sola: nessun deploy da fare, e ogni anno torna.
 //
 // Il periodo NON si decide sul server: le pagine sono statiche (vedi
@@ -14,7 +14,7 @@ import { localizzaPath } from '@/lib/i18n/lang-header'
 // .solo-natale solo in quel caso. Così non c'è nessuno spostamento della
 // pagina dopo il caricamento.
 
-export const SCRIPT_NATALE = `(function(){try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=+p.find(function(x){return x.type==='month'}).value,d=+p.find(function(x){return x.type==='day'}).value;if((m===11&&d>=30)||m===12||(m===1&&d<=5))document.documentElement.setAttribute('data-natale','1')}catch(e){}})()`
+export const SCRIPT_NATALE = `(function(){try{var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=+p.find(function(x){return x.type==='month'}).value,d=+p.find(function(x){return x.type==='day'}).value;if((m===11&&d>=30)||m===12||(m===1&&d<=6))document.documentElement.setAttribute('data-natale','1')}catch(e){}})()`
 
 // Fiocchi: posizione orizzontale (%), durata e ritardo (s), dimensione (px).
 const FIOCCHI: Array<[number, number, number, number]> = [

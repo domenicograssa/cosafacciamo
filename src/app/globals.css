@@ -71,7 +71,7 @@ body {
   display: none;
 }
 
-/* ─── Christmas edition (30 novembre – 5 gennaio) ─────────────────────────
+/* ─── Christmas edition (30 novembre – 6 gennaio) ─────────────────────────
    Gli elementi .solo-natale compaiono solo quando SCRIPT_NATALE
    (components/layout/NataleDecorazioni.tsx) ha messo data-natale su <html>. */
 html:not([data-natale]) .solo-natale {
