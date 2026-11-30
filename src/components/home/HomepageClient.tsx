@@ -46,9 +46,11 @@ interface Props {
   categorie: Categoria[]
   comuni: GeoNodo[]
   articoliInEvidenza: Evento[]
+  /** Eventi delle feste: la sezione compare solo nella Christmas edition. */
+  eventiNatale?: Evento[]
 }
 
-export default function HomepageClient({ eventiOggi, categorie, comuni, articoliInEvidenza }: Props) {
+export default function HomepageClient({ eventiOggi, categorie, comuni, articoliInEvidenza, eventiNatale = [] }: Props) {
   const { t, lang, href } = useLang()
   const [slideIdx, setSlideIdx] = useState(0)
 
@@ -107,6 +109,14 @@ export default function HomepageClient({ eventiOggi, categorie, comuni, articoli
 
         {/* content */}
         <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 w-full py-14 text-center">
+          {/* Christmas edition: augurio sopra il titolo */}
+          <p className="solo-natale mb-4">
+            <span className="inline-flex items-center gap-2 rounded-full bg-red-700/90 ring-2 ring-amber-300/70 px-5 py-1.5 text-sm font-bold uppercase tracking-wider text-amber-100 shadow-lg">
+              <span aria-hidden="true">🎄</span>
+              {lang === 'en' ? 'Happy Holidays' : 'Buone Feste'}
+              <span aria-hidden="true">✨</span>
+            </span>
+          </p>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight">
             {t.home.hero.includes('?')
               ? <>{t.home.hero.split('?')[0]}<span className="text-amber-400">?</span></>
@@ -151,6 +161,32 @@ export default function HomepageClient({ eventiOggi, categorie, comuni, articoli
           </div>
         </div>
       </section>
+
+      {/* ─── NATALE (solo Christmas edition) ──────────────────────────── */}
+      {eventiNatale.length > 0 && (
+        <section className="solo-natale sezione-natale text-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold">
+                  <span aria-hidden="true">🎄 </span>{lang === 'en' ? 'Christmas around Trapani and in Palermo' : 'Natale in provincia di Trapani e a Palermo'}
+                </h2>
+                <p className="text-amber-100/90 mt-1">
+                  {lang === 'en'
+                    ? 'Nativity scenes, concerts, markets and New Year: the holiday events'
+                    : 'Presepi viventi, concerti, mercatini e Capodanno: gli eventi delle feste'}
+                </p>
+              </div>
+              <Link href={href('/eventi?q=natale')} className="shrink-0 rounded-full bg-amber-400 hover:bg-amber-300 text-red-900 font-bold text-sm px-5 py-2 transition-colors">
+                {lang === 'en' ? 'All holiday events →' : 'Tutti gli eventi delle feste →'}
+              </Link>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 text-gray-900">
+              {eventiNatale.slice(0, 4).map(evento => <EventCard key={evento.id} evento={evento} />)}
+            </div>
+          </div>
+        </section>
+      )}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
 

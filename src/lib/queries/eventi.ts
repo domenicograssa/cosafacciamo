@@ -436,3 +436,31 @@ export async function getEventoAdminBySlug(slug: string): Promise<EventoConRelaz
   if (error || !data) return null
   return flattenCategorie(data as Record<string, unknown>)
 }
+
+// Eventi delle feste per la sezione «Natale» della homepage (Christmas edition,
+// vedi components/layout/NataleDecorazioni.tsx): approvati, non ancora finiti,
+// che iniziano entro l'Epifania e parlano di Natale, presepi, Capodanno ecc.
+const PAROLE_NATALE = ['natale', 'natalizi', 'presepe', 'presepi', 'capodanno', 'babbo', 'befana', 'epifania', 'christmas', 'schiaccianoci', 'zampogn']
+export async function getEventiNatale(limit = 8, lang: Lang = 'it'): Promise<Evento[]> {
+  const sb = createClient()
+  const oggi = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' })
+  const inizioOggi = `${oggi}T00:00:00`
+  const mese = Number(oggi.slice(5, 7))
+  const anno = Number(oggi.slice(0, 4))
+  // Fino al 6 gennaio della stagione in corso (a gennaio: dell'anno corrente).
+  const fine = `${mese === 1 ? anno : anno + 1}-01-07T00:00:00`
+  const filtroTesto = PAROLE_NATALE.flatMap(p => [`titolo.ilike.*${p}*`, `descrizione_breve.ilike.*${p}*`]).join(',')
+
+  const { data, error } = await sb
+    .from('eventi')
+    .select(EVENTO_SELECT)
+    .eq('stato', 'approvato')
+    .lt('data_inizio', fine)
+    .or(`data_inizio.gte.${inizioOggi},data_fine.gte.${inizioOggi}`)
+    .or(filtroTesto)
+    .order('data_inizio', { ascending: true })
+    .limit(limit)
+
+  if (error) { console.error('getEventiNatale:', error); return [] }
+  return (data ?? []).map(r => mapEvento(flattenCategorie(r as Record<string, unknown>), lang))
+}
