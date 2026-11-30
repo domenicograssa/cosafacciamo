@@ -33,5 +33,5 @@ export default async function RootLayout({
   params: Promise<{ lang: string }>;
 }>) {
   const lang = await langDaParams(params)
-  return <ShellSito lang={lang}>{children}</ShellSito>
+  return <ShellSito lang={lang} natalizio>{children}</ShellSito>
 }

@@ -220,6 +220,11 @@ Sostituisce il vecchio task pianificato di Cowork. File:
 
 ## Note tecniche varie
 
+- **Christmas edition** (dal 30/11/2026): striscia, lucine e neve si accendono da sole dal
+  30 novembre al 6 gennaio (Epifania) di ogni anno, ora italiana (`src/components/layout/NataleDecorazioni.tsx`,
+  CSS in fondo a `globals.css`). La data la controlla il browser, non il server (le pagine
+  sono statiche). Per spegnerla prima o cambiare periodo: modifica `SCRIPT_NATALE`.
+
 - Nei form admin (`/admin/eventi/[slug]/modifica` ecc.) i campi sono React controllati:
   se li compili via browser automatizzato, simula digitazione vera, non impostare il valore.
 - Il cambio del titolo di un evento rigenera lo slug e salva il vecchio in `slug_precedenti`:
