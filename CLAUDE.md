@@ -181,7 +181,8 @@ Sostituisce il vecchio task pianificato di Cowork. File:
 - **Locandina, quando esiste** (dal 2/12/2026, `src/lib/ricerca-eventi/locandina.ts`): per ogni
   evento accettato il server legge og:image dal sito ufficiale o dalla pagina fonte, esclude
   testate, portali, biglietterie e social, loghi/stemmi, immagini < 40 KB e foto d'archivio
-  (anno nel percorso troppo vecchio), e la carica su Supabase Storage (`eventi-immagini/ricerca/`).
+  (anno nel percorso troppo vecchio); accetta solo siti di enti pubblici o il cui nome richiama
+  l'evento o il luogo (dal 2/12/2026, dopo una foto presa da una testata locale), e la carica su Supabase Storage (`eventi-immagini/ricerca/`).
   Non è obbligatoria. In `/admin/da-approvare` compare in anteprima con l'avviso «trovata in
   automatico» e il bottone «Togli questa immagine».
 - **Locandine mandate da Domenico**: vanno bene quelle ufficiali (Comune, teatro, organizzatore).

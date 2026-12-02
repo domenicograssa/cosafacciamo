@@ -34,7 +34,35 @@ const DOMINI_ESCLUSI = [
   // biglietterie e social
   'ticketone.it', 'ticket.it', 'liveticket.it', 'vivaticket.com', 'ticketando.it', 'eventbrite.it',
   'eventbrite.com', 'songkick.com', 'facebook.com', 'instagram.com', 'fbcdn.net', 'cdninstagram.com',
+  // aggiunti il 2/12/2026 dopo la prima ricerca completa
+  'noililibetani.it', 'ilborghista.it', 'zonacalciofaidate.it',
 ]
+
+// Un elenco di esclusioni non basta: le testate locali sono troppe (il 2/12/2026
+// è passata una foto di noililibetani.it). Quindi l'immagine si prende solo da
+// una pagina che sembra davvero ufficiale:
+//  - sito di un ente pubblico (Comune, Regione, .gov.it, parchi, musei…), oppure
+//  - sito il cui nome richiama l'evento o il luogo (es. lugliomusicale.it per
+//    il Luglio Musicale, grottamangiapane.it per il presepe della Grotta Mangiapane).
+const ENTI_PUBBLICI = /(^|\.)(regione\.sicilia\.it|gov\.it|beniculturali\.it)$|(^|[.-])(comune|parco|museo|teatro|fondazione|diocesi|parrocchia|proloco)/
+
+const PAROLE_VUOTE = new Set(['della', 'delle', 'dello', 'degli', 'dalla', 'nella', 'nelle', 'festa', 'evento', 'eventi',
+  'concerto', 'natale', 'edizione', 'spettacolo', 'mostra', 'serata', 'sicilia', 'trapani', 'palermo', 'marsala',
+  'chiesa', 'piazza', 'centro', 'storico', 'comunale', 'teatro', 'presso', '2026', '2027'])
+
+function parole(testo: string): string[] {
+  return testo.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .split(/[^a-z0-9]+/).filter(p => p.length >= 5 && !PAROLE_VUOTE.has(p))
+}
+
+/** true se il dominio è di un ente pubblico o richiama l'evento/il luogo. */
+export function dominioPlausibile(url: string, riferimenti: string[]): boolean {
+  let host: string
+  try { host = new URL(url).hostname.toLowerCase().replace(/^www\./, '') } catch { return false }
+  if (ENTI_PUBBLICI.test(host)) return true
+  const nome = host.replace(/\.[a-z]+$/, '').replace(/[^a-z0-9]/g, '')
+  return riferimenti.flatMap(parole).some(p => nome.includes(p))
+}
 
 const NOMI_SOSPETTI = /(logo|stemma|favicon|icon|placeholder|default|avatar|banner-sito|header|og-image-default|share-default)/i
 const TIPI_ACCETTATI: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }
@@ -83,11 +111,17 @@ function annoTroppoVecchio(img: string, annoEvento: number): boolean {
   return !!m && Number(m[1]) < annoEvento - 1
 }
 
-async function daPagina(pagina: string, scadenza: number, annoEvento: number): Promise<LocandinaTrovata | null> {
+async function daPagina(pagina: string, scadenza: number, annoEvento: number, riferimenti: string[]): Promise<LocandinaTrovata | null> {
   if (!/^https?:\/\//.test(pagina) || dominioEscluso(pagina) || Date.now() > scadenza) return null
+  // i link di reindirizzamento di Google si controllano dopo, sull'indirizzo finale
+  const reindirizzamento = pagina.includes('grounding-api-redirect')
+  if (!reindirizzamento && !dominioPlausibile(pagina, riferimenti)) return null
   try {
     const r = await fetch(pagina, { headers: { 'user-agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(8000) })
     if (!r.ok || !(r.headers.get('content-type') ?? '').includes('html')) return null
+    const finale = r.url || pagina
+    if (dominioEscluso(finale) || !dominioPlausibile(finale, riferimenti)) return null
+    pagina = finale
     const html = (await r.text()).slice(0, 1_500_000)
     const img = immagineDichiarata(html, r.url || pagina)
     if (!img || dominioEscluso(img) || NOMI_SOSPETTI.test(new URL(img).pathname) || annoTroppoVecchio(img, annoEvento)) return null
@@ -107,13 +141,14 @@ async function daPagina(pagina: string, scadenza: number, annoEvento: number): P
 
 /** Cerca la locandina sul sito ufficiale e poi sulla pagina fonte. */
 export async function cercaLocandina(
-  c: { sitoUfficiale?: string; fonteRicerca?: string; dataInizio?: string },
+  c: { sitoUfficiale?: string; fonteRicerca?: string; dataInizio?: string; titolo?: string; luogoNome?: string },
   scadenza: number,
 ): Promise<LocandinaTrovata | null> {
   const annoEvento = Number((c.dataInizio || '').slice(0, 4)) || new Date().getFullYear()
+  const riferimenti = [c.titolo, c.luogoNome].filter((t): t is string => !!t)
   const pagine = [...new Set([c.sitoUfficiale, c.fonteRicerca].filter((p): p is string => !!p))]
   for (const p of pagine) {
-    const trovata = await daPagina(p, scadenza, annoEvento)
+    const trovata = await daPagina(p, scadenza, annoEvento, riferimenti)
     if (trovata) return trovata
   }
   return null
