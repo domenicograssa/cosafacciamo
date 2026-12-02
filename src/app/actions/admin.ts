@@ -90,6 +90,21 @@ export async function aggiornaStatoEvento(
   return aggiornaStatoEventoCore(eventoId, nuovoStato, nota)
 }
 
+// Toglie l'immagine di copertina da un evento (usata in /admin/da-approvare
+// quando la locandina trovata in automatico non va bene).
+export async function togliImmagineEvento(eventoId: string): Promise<{ ok: boolean; errore?: string }> {
+  try {
+    await richiedeLogin()
+    const sb = await createAdminClient()
+    const { error } = await sb.from('eventi').update({ immagine_copertina: null } as never).eq('id', eventoId)
+    if (error) return { ok: false, errore: error.message }
+    revalidatePath('/admin/da-approvare')
+    return { ok: true }
+  } catch (e) {
+    return { ok: false, errore: e instanceof Error ? e.message : 'Errore imprevisto' }
+  }
+}
+
 export async function aggiornaStatoAttivita(
   attivitaId: string,
   nuovoStato: 'pubblicato' | 'archiviato'

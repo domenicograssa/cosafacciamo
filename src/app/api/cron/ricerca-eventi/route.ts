@@ -1,3 +1,4 @@
+import { cercaLocandina, caricaLocandina } from '@/lib/ricerca-eventi/locandina'
 import { NextRequest, NextResponse } from 'next/server'
 import { revalidatePath } from '@/lib/cache'
 import { createAdminClient } from '@/lib/supabase/server'
@@ -231,6 +232,25 @@ export async function GET(req: NextRequest) {
     accettati.push(c)
   }
 
+  // ── Locandina, quando esiste (non obbligatoria) ──
+  // Si cerca solo se resta tempo: la funzione ha un limite di maxDuration.
+  const scadenzaLocandine = inizio + (maxDuration - 40) * 1000
+  const locandine: Array<{ titolo: string; immagine: string; pagina: string }> = []
+  for (const c of accettati) {
+    if (Date.now() > scadenzaLocandine) break
+    const trovata = await cercaLocandina(c, scadenzaLocandine)
+    if (!trovata) continue
+    if (prova) {
+      locandine.push({ titolo: c.titolo, immagine: trovata.url, pagina: trovata.pagina })
+      continue
+    }
+    const url = await caricaLocandina(sb, trovata, c.titolo)
+    if (url) {
+      c.immagineCopertina = url
+      locandine.push({ titolo: c.titolo, immagine: url, pagina: trovata.pagina })
+    }
+  }
+
   // ── Inserimento in coda di revisione ──
   let risultati: Awaited<ReturnType<typeof inserisciCandidati>>['risultati'] = []
   if (!prova && accettati.length) {
@@ -263,6 +283,7 @@ export async function GET(req: NextRequest) {
     token: { input: esito.tokenInput, output: esito.tokenOutput },
     proposti: prova ? accettati.map(a => ({ titolo: a.titolo, data: a.dataInizio, fonte: a.fonteRicerca })) : risultati,
     scartati,
+    locandine,
     note: esito.note,
     diagnostica: esito.diagnostica,
   }
@@ -275,7 +296,7 @@ export async function GET(req: NextRequest) {
     scartati: scartati.length,
     durata_ms: Date.now() - inizio,
     dettaglio: {
-      proposti: report.proposti, scartati, note: esito.note,
+      proposti: report.proposti, scartati, locandine, note: esito.note,
       query: (esito.diagnostica as { query?: unknown } | undefined)?.query,
       tentativi: (esito.diagnostica as { tentativi?: unknown } | undefined)?.tentativi,
     },

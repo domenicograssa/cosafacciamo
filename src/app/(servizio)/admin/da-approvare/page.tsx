@@ -4,6 +4,7 @@ import { createAdminClient } from '@/lib/supabase/server'
 import { risolviOrarioEvento } from '@/lib/utils'
 import { similarita } from '@/lib/ricerca-eventi/similarita'
 import SchedaDaApprovare, { type EventoDaApprovare } from '@/components/admin/SchedaDaApprovare'
+import { eLocandinaAutomatica } from '@/lib/ricerca-eventi/locandina'
 
 // ─── Coda di approvazione semplificata ───
 // Tutti gli eventi 'in_revisione' in un'unica pagina, uno per scheda, con le
@@ -32,6 +33,7 @@ interface Riga {
   descrizione_breve: string | null
   fonte_ricerca: string | null
   sito_ufficiale: string | null
+  immagine_copertina: string | null
   geo_nodo_id: string | null
   created_at: string
   geo_nodi: { nome: string } | null
@@ -52,7 +54,7 @@ export default async function DaApprovarePage() {
 
   const { data, error } = await sb
     .from('eventi')
-    .select('id, slug, titolo, stato, data_inizio, data_fine, ora_inizio, tutto_il_giorno, luogo_nome, indirizzo, gratuito, prezzo_min, prezzo_max, descrizione, descrizione_breve, fonte_ricerca, sito_ufficiale, geo_nodo_id, created_at, geo_nodi(nome), organizzatori(nome), categorie:eventi_categorie(categorie(nome))')
+    .select('id, slug, titolo, stato, data_inizio, data_fine, ora_inizio, tutto_il_giorno, luogo_nome, indirizzo, gratuito, prezzo_min, prezzo_max, descrizione, descrizione_breve, fonte_ricerca, sito_ufficiale, immagine_copertina, geo_nodo_id, created_at, geo_nodi(nome), organizzatori(nome), categorie:eventi_categorie(categorie(nome))')
     .eq('stato', 'in_revisione')
     .order('data_inizio', { ascending: true })
   if (error) console.error('DaApprovarePage:', error)
@@ -96,6 +98,8 @@ export default async function DaApprovarePage() {
       descrizione: r.descrizione,
       fonte: r.fonte_ricerca || r.sito_ufficiale,
       daRicercaAutomatica: !!r.fonte_ricerca,
+      immagine: r.immagine_copertina,
+      immagineAutomatica: eLocandinaAutomatica(r.immagine_copertina),
       organizzatore: r.organizzatori?.nome ?? null,
       categorie: (r.categorie ?? []).map(c => c.categorie?.nome).filter((n): n is string => !!n),
       passato: giaPassato(dataFine ?? dataInizio),
