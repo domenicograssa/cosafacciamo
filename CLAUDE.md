@@ -178,6 +178,17 @@ Sostituisce il vecchio task pianificato di Cowork. File:
   visibile su `/admin/registro-ricerche` con origine `cron` (user-agent `vercel-cron`) o
   `manuale`. È l'unico modo per sapere se il cron gira: i log di Vercel durano un'ora.
   Se la scrittura fallisce la ricerca prosegue comunque (`src/lib/ricerca-eventi/registro.ts`).
+- **Locandina, quando esiste** (dal 2/12/2026, `src/lib/ricerca-eventi/locandina.ts`): per ogni
+  evento accettato il server legge og:image dal sito ufficiale o dalla pagina fonte, esclude
+  testate, portali, biglietterie e social, loghi/stemmi, immagini < 40 KB e foto d'archivio
+  (anno nel percorso troppo vecchio), e la carica su Supabase Storage (`eventi-immagini/ricerca/`).
+  Non è obbligatoria. In `/admin/da-approvare` compare in anteprima con l'avviso «trovata in
+  automatico» e il bottone «Togli questa immagine».
+- **Locandine mandate da Domenico**: vanno bene quelle ufficiali (Comune, teatro, organizzatore).
+  Si possono caricare su Supabase Storage (`eventi-immagini/locandine/…`, URL pubblico nel campo
+  `immagine_copertina`): compaiono subito, senza PR né deploy. `public/eventi/` resta valido.
+  Controlla sempre data e giorno della settimana sulla locandina: il 1/12/2026 così sono emersi
+  «Le serve» al posto di «Tre donne alte» e date sbagliate di EricèNatale e «La forma consumata».
 - Gli scartati per fonte («non menziona il 2026», «non raggiungibile») vanno ricontrollati
   a mano: spesso l'evento è vero. Ma verifica sempre il **giorno della settimana**: il
   22/10/2026 «sabato 25 ottobre» era un articolo del 2025 (nel 2026 il 25/10 è domenica).

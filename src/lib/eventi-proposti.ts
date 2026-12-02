@@ -27,6 +27,7 @@ export interface EventoCandidato {
   urlBiglietti?: string
   categorieSlugs?: string[]
   fonteRicerca: string        // URL della pagina da cui è stata presa l'informazione (obbligatorio)
+  immagineCopertina?: string  // locandina, se trovata (vedi lib/ricerca-eventi/locandina.ts)
 }
 
 export interface EsitoCandidato {
@@ -103,7 +104,7 @@ export async function inserisciCandidati(
           slug,
           descrizione: c.descrizione,
           descrizione_breve: c.descrizioneBreve?.trim() || c.descrizione.slice(0, 280),
-          immagine_copertina: null,
+          immagine_copertina: c.immagineCopertina || null,
           luogo_nome: c.luogoNome || null,
           indirizzo: c.indirizzo || null,
           data_inizio: isoRoma(c.dataInizio, oraInizio),

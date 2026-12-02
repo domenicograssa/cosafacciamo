@@ -1,9 +1,11 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useTransition } from 'react'
+import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { formatData, formatOra, formatPrezzo } from '@/lib/utils'
 import { AzioniEvento } from '@/components/admin/AzioniRevisione'
+import { togliImmagineEvento } from '@/app/actions/admin'
 
 export interface EventoDaApprovare {
   id: string
@@ -22,6 +24,9 @@ export interface EventoDaApprovare {
   descrizione: string | null
   fonte: string | null
   daRicercaAutomatica: boolean
+  immagine: string | null
+  /** Locandina presa in automatico dalla ricerca: va controllata. */
+  immagineAutomatica: boolean
   organizzatore: string | null
   categorie: string[]
   passato: boolean
@@ -37,6 +42,44 @@ function quando(e: EventoDaApprovare): string {
 
 function dominio(url: string): string {
   try { return new URL(url).hostname.replace(/^www\./, '') } catch { return url }
+}
+
+function Locandina({ e }: { e: EventoDaApprovare }) {
+  const router = useRouter()
+  const [inCorso, avvia] = useTransition()
+  const [errore, setErrore] = useState<string | null>(null)
+  if (!e.immagine) {
+    return e.daRicercaAutomatica
+      ? <p className="text-xs text-gray-400">🖼️ Nessuna locandina trovata: se la trovi, aggiungila da «Modifica».</p>
+      : null
+  }
+  return (
+    <div className="flex gap-4 items-start">
+      {/* eslint-disable-next-line @next/next/no-img-element -- anteprima admin, immagine esterna di dimensioni variabili */}
+      <img src={e.immagine} alt={`Locandina di ${e.titolo}`} className="w-28 sm:w-36 rounded-lg border border-gray-200 object-cover" />
+      <div className="text-sm space-y-2">
+        {e.immagineAutomatica && (
+          <p className="bg-blue-50 text-blue-800 border border-blue-200 rounded-lg px-3 py-2">
+            🖼️ <strong>Locandina trovata in automatico</strong> sulla pagina ufficiale. Controlla che sia la locandina di
+            questa edizione e non una foto di giornale, un logo o un&apos;immagine di un anno passato.
+          </p>
+        )}
+        <button
+          type="button"
+          disabled={inCorso}
+          onClick={() => avvia(async () => {
+            const r = await togliImmagineEvento(e.id)
+            if (!r.ok) setErrore(r.errore ?? 'Errore')
+            else router.refresh()
+          })}
+          className="text-xs font-semibold text-red-700 border border-red-200 hover:bg-red-50 px-3 py-1.5 rounded-lg disabled:opacity-50"
+        >
+          {inCorso ? 'Tolgo…' : '✕ Togli questa immagine'}
+        </button>
+        {errore && <p className="text-xs text-red-600">{errore}</p>}
+      </div>
+    </div>
+  )
 }
 
 export default function SchedaDaApprovare({ evento: e }: { evento: EventoDaApprovare }) {
@@ -94,6 +137,9 @@ export default function SchedaDaApprovare({ evento: e }: { evento: EventoDaAppro
           )}
         </div>
       )}
+
+      {/* Locandina (se c'è) */}
+      <Locandina e={e} />
 
       {/* Fonte da controllare */}
       <div className="text-sm">
