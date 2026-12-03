@@ -115,10 +115,12 @@ html[data-natale] .solo-fuori-natale {
   50% { opacity: .35; }
 }
 
+/* La neve cade solo dentro la sezione «Natale» della homepage (dal 3/12/2026):
+   occupa la sezione e resta dietro alle schede degli eventi. */
 .nevicata-natale {
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: 40;
+  z-index: 0;
   pointer-events: none;
   overflow: hidden;
 }
@@ -132,10 +134,11 @@ html[data-natale] .solo-fuori-natale {
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
+/* "top" in percentuale segue l'altezza della sezione, qualunque sia lo schermo. */
 @keyframes fiocco-natale {
-  from { transform: translate3d(0, -20px, 0) rotate(0deg); }
-  50% { transform: translate3d(18px, 50vh, 0) rotate(180deg); }
-  to { transform: translate3d(-6px, 105vh, 0) rotate(360deg); }
+  from { top: -20px; transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(18px) rotate(180deg); }
+  to { top: 100%; transform: translateX(-6px) rotate(360deg); }
 }
 /* Con "riduci movimento" niente neve (le lucine restano accese, ferme). */
 @media (prefers-reduced-motion: reduce) {

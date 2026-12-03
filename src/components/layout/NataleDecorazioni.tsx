@@ -3,7 +3,7 @@ import { localizzaPath } from '@/lib/i18n/lang-header'
 
 // ─── «Christmas edition» del sito ─────────────────────────────────────────
 // Striscia natalizia in cima, ghirlanda di luci sotto il menu e una leggera
-// nevicata. Si accende da sola dal 30 novembre al 6 gennaio (ora italiana)
+// nevicata, solo nella sezione «Natale» della homepage (scelta di Domenico, 3/12/2026). Si accende da sola dal 30 novembre al 6 gennaio (ora italiana)
 // e si spegne da sola: nessun deploy da fare, e ogni anno torna.
 //
 // Il periodo NON si decide sul server: le pagine sono statiche (vedi
@@ -66,7 +66,8 @@ export function NevicataNatale() {
       {FIOCCHI.map(([x, durata, ritardo, px], i) => (
         <span
           key={i}
-          style={{ left: `${x}%`, fontSize: px, animationDuration: `${durata}s`, animationDelay: `-${ritardo}s` }}
+          // tempi accorciati: la neve ora attraversa solo la sezione «Natale», non tutto lo schermo
+          style={{ left: `${x}%`, fontSize: px, animationDuration: `${(durata * 0.6).toFixed(1)}s`, animationDelay: `-${(ritardo * 0.6).toFixed(1)}s` }}
         >
           ❄
         </span>
