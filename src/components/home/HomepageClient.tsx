@@ -7,6 +7,7 @@ import SearchBar from '@/components/ui/SearchBar'
 import CategoryChip from '@/components/ui/CategoryChip'
 import EventCard from '@/components/events/EventCard'
 import ArticoloEvidenza from '@/components/home/ArticoloEvidenza'
+import { NevicataNatale } from '@/components/layout/NataleDecorazioni'
 import { useLang } from '@/lib/i18n/LanguageContext'
 import type { Evento, Categoria, GeoNodo } from '@/types'
 
@@ -164,8 +165,9 @@ export default function HomepageClient({ eventiOggi, categorie, comuni, articoli
 
       {/* ─── NATALE (solo Christmas edition) ──────────────────────────── */}
       {eventiNatale.length > 0 && (
-        <section className="solo-natale sezione-natale text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <section className="solo-natale sezione-natale relative overflow-hidden text-white">
+          <NevicataNatale />
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
               <div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold">

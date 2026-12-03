@@ -233,7 +233,8 @@ Sostituisce il vecchio task pianificato di Cowork. File:
 ## Note tecniche varie
 
 - **Christmas edition** (dal 30/11/2026): striscia, lucine e neve si accendono da sole dal
-  30 novembre al 6 gennaio (Epifania) di ogni anno, ora italiana (`src/components/layout/NataleDecorazioni.tsx`,
+  30 novembre al 6 gennaio (Epifania) di ogni anno, ora italiana. La neve cade **solo nella
+  sezione «Natale» della homepage** (richiesta di Domenico del 3/12/2026), non su tutto il sito (`src/components/layout/NataleDecorazioni.tsx`,
   CSS in fondo a `globals.css`). La data la controlla il browser, non il server (le pagine
   sono statiche). Per spegnerla prima o cambiare periodo: modifica `SCRIPT_NATALE`.
 

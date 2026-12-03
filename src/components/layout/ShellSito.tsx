@@ -9,7 +9,7 @@ import FooterClient from "@/components/layout/FooterClient";
 import RegistraServiceWorker from "@/components/pwa/RegistraServiceWorker";
 import BannerInstallaApp from "@/components/pwa/BannerInstallaApp";
 import type { Lang } from "@/lib/i18n/strings";
-import { SCRIPT_NATALE, StrisciaNatale, NevicataNatale, AuguriNatale } from "@/components/layout/NataleDecorazioni";
+import { SCRIPT_NATALE, StrisciaNatale, AuguriNatale } from "@/components/layout/NataleDecorazioni";
 
 // ─── Struttura comune a tutte le pagine (html, menu, piè di pagina) ─────────
 // Il sito ha due layout radice:
@@ -119,7 +119,7 @@ export default function ShellSito({ lang, natalizio = false, children }: { lang:
           <Analytics />
           <RegistraServiceWorker />
           <BannerInstallaApp />
-          {natalizio && <NevicataNatale />}
+          {/* La neve cade solo nella sezione «Natale» della homepage (dal 3/12/2026). */}
         </LanguageProvider>
       </body>
     </html>
