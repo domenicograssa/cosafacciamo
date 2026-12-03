@@ -19,11 +19,9 @@ export default function Navbar() {
           {/* Logo */}
           <Link href={href("/")} className="flex flex-col justify-center shrink-0">
             <LogoMoesco height={36} />
-            <p className="solo-fuori-natale hidden sm:block text-[10px] text-gray-500 leading-none mt-0.5">
+            {/* «Buone Feste» tolto su richiesta di Domenico (3/12/2026): resta il motto di sempre. */}
+            <p className="hidden sm:block text-[10px] text-gray-500 leading-none mt-0.5">
               {t.footer.tagline}
-            </p>
-            <p className="solo-natale hidden sm:block text-[11px] font-bold text-red-700 leading-none mt-0.5">
-              {lang === 'en' ? '🎄 Happy Holidays!' : '🎄 Buone Feste da moesco!'}
             </p>
           </Link>
 

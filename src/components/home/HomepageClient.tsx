@@ -110,14 +110,6 @@ export default function HomepageClient({ eventiOggi, categorie, comuni, articoli
 
         {/* content */}
         <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 w-full py-14 text-center">
-          {/* Christmas edition: augurio sopra il titolo */}
-          <p className="solo-natale mb-4">
-            <span className="inline-flex items-center gap-2 rounded-full bg-red-700/90 ring-2 ring-amber-300/70 px-5 py-1.5 text-sm font-bold uppercase tracking-wider text-amber-100 shadow-lg">
-              <span aria-hidden="true">🎄</span>
-              {lang === 'en' ? 'Happy Holidays' : 'Buone Feste'}
-              <span aria-hidden="true">✨</span>
-            </span>
-          </p>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight">
             {t.home.hero.includes('?')
               ? <>{t.home.hero.split('?')[0]}<span className="text-amber-400">?</span></>
