@@ -134,6 +134,13 @@ Vercel li rifiuta nelle intestazioni HTTP (successo il 29/9/2026 con `CRON_SECRE
   controlla sempre luogo + data prima di approvare. Rifiutare un evento manda
   un'email all'organizzatore (anche a quello tecnico "Redazione moesco").
 - **`attivita`**: esperienze/cose da fare (`/cosa-fare`), stato pubblico `pubblicato`.
+  Da novembre a marzo in cima a `/cosa-fare` compare «Da fare in inverno» (dal 8/12/2026):
+  mostra le attività con `metadata.inverno = true` (29 segnate a mano: degustazioni,
+  corsi di cucina, saline, trekking, Mozia; escluse barche in mare aperto, sub, SUP).
+  Nuova attività adatta all'inverno → aggiungi `"inverno": true` nel suo `metadata`.
+- **Deployment Storage di Vercel** (10 GB sul piano Hobby, al 75% l'8/12/2026): ogni deploy
+  è una copia completa di ~1.800 pagine. Raggruppa le pubblicazioni; oltre il limite Vercel
+  cancella da solo i deploy più vecchi (il sito resta online).
 - **RLS**: con la chiave anon si vedono solo gli eventi `approvato`. Per leggere o
   modificare righe in altri stati serve la service role (`SUPABASE_SERVICE_ROLE_KEY` in
   `.env.local`), passata sia come `apikey` sia come `Authorization: Bearer`.
