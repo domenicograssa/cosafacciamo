@@ -81,6 +81,11 @@ const nextConfig: NextConfig = {
   // in-app a proporne la traduzione automatica. Ora lo imposta il middleware
   // con il valore giusto per ciascuna lingua (vedi src/middleware.ts).
   images: {
+    // Ottimizzazione immagini di Vercel disattivata l'8/12/2026: sul piano Hobby
+    // aveva esaurito le «cache writes» (100.000) e il 75% delle «transformations»
+    // (5.000), con il rischio di interruzione del servizio. Le immagini arrivano
+    // direttamente da Supabase/Wikimedia/Unsplash. Per riattivarla: togliere questa riga.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
