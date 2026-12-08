@@ -81,6 +81,13 @@ Vercel li rifiuta nelle intestazioni HTTP (successo il 29/9/2026 con `CRON_SECRE
   `Vercel-CDN-Cache-Control` in `next.config.ts` NON funziona su route dinamiche (provato
   il 6/11/2026). Il robots.txt blocca i crawler che non portano visite. Le ricerche
   complete su 26 comuni lanciate a mano consumano CPU: non abusarne.
+- Vercel Hobby: **ottimizzazione immagini disattivata** (`images.unoptimized: true` in
+  `next.config.ts`, 8/12/2026): aveva esaurito le 100.000 «cache writes» e il 75% delle
+  5.000 «transformations» gratuite. Non riattivarla senza controllare Usage su Vercel.
+- **Tipografia** (8/12/2026, richiesta di Domenico): titoli h1/h2 in Fraunces
+  (`--font-titoli`), testi in Inter (`--font-testo`), caricati in `ShellSito.tsx`.
+  Regola: peso normale per il discorso, grassetto solo per l'accento. Homepage
+  sfoltita: 6 località in copertina + «Tutte le località», una sola «Prossimi eventi».
 - Vercel Hobby: i **log runtime durano 1 ora**. Per vedere l'esito della ricerca
   automatica: Settings → Cron Jobs → Run sullo slot, poi Logs entro l'ora.
 
