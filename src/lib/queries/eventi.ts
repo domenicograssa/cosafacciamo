@@ -161,6 +161,23 @@ export async function getEventiApprovati(opzioni?: {
   return (data ?? []).map(r => mapEvento(flattenCategorie(r as Record<string, unknown>), lang))
 }
 
+// Quanti eventi approvati si possono vedere nei prossimi 7 giorni (oggi compreso):
+// quelli che iniziano in questi giorni e quelli già in corso (mostre, villaggi…).
+// Serve al titolo della homepage «Questa settimana: N eventi…» (dal 8/12/2026).
+export async function getNumeroEventiSettimana(): Promise<number> {
+  const sb = createClient()
+  const oggi = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' })
+  const traSette = new Date(Date.now() + 7 * 86_400_000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' })
+  const { count, error } = await sb
+    .from('eventi')
+    .select('id', { count: 'exact', head: true })
+    .eq('stato', 'approvato')
+    .lt('data_inizio', `${traSette}T00:00:00`)
+    .or(`data_inizio.gte.${oggi}T00:00:00,data_fine.gte.${oggi}T00:00:00`)
+  if (error) { console.error('getNumeroEventiSettimana:', error); return 0 }
+  return count ?? 0
+}
+
 // Eventi per la homepage: prima quelli di oggi e in corso, poi i prossimi giorni
 // in ordine di data; gli eventi già passati finiscono in coda (solo se c'è spazio).
 export async function getEventiHome(limit = 10, lang: Lang = 'it'): Promise<Evento[]> {

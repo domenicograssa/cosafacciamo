@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import HomepageClient from '@/components/home/HomepageClient'
-import { getEventiHome, getEventiInEvidenza, getEventiNatale } from '@/lib/queries/eventi'
+import { getEventiHome, getEventiInEvidenza, getEventiNatale, getNumeroEventiSettimana } from '@/lib/queries/eventi'
 import { getCategorie } from '@/lib/queries/categorie'
 import { getComuni } from '@/lib/queries/geo'
 import { langDaParams } from '@/lib/i18n/getLang'
@@ -31,12 +31,13 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
 export default async function Homepage({ params }: { params: Promise<{ lang: string }> }) {
   const lang = await langDaParams(params)
-  const [eventiOggi, categorie, comuni, articoliInEvidenza, eventiNatale] = await Promise.all([
+  const [eventiOggi, categorie, comuni, articoliInEvidenza, eventiNatale, eventiSettimana] = await Promise.all([
     getEventiHome(10, lang),
     getCategorie(lang),
     getComuni(),
     getEventiInEvidenza(3, lang),
     getEventiNatale(8, lang),
+    getNumeroEventiSettimana(),
   ])
 
   return (
@@ -46,6 +47,7 @@ export default async function Homepage({ params }: { params: Promise<{ lang: str
       comuni={comuni}
       articoliInEvidenza={articoliInEvidenza}
       eventiNatale={eventiNatale}
+      eventiSettimana={eventiSettimana}
     />
   )
 }
