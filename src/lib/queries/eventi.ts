@@ -373,54 +373,54 @@ export async function getEventiCorrelati(
   lang: Lang = 'it',
   geoNodoId?: string
 ): Promise<Evento[]> {
+  // «Potrebbe interessarti»: solo eventi in corso o futuri, dal più vicino.
+  // Fino all'8/12/2026 la data non era controllata e comparivano concerti di
+  // luglio e agosto già passati (segnalazione di Domenico).
   const sb = createClient()
   const righe: Record<string, unknown>[] = []
   const idsVisti = new Set<string>([eventoId])
-
-  // 1) Stessa categoria
-  if (categoriaIds.length) {
-    const { data: eventiIds } = await sb
-      .from('eventi_categorie')
-      .select('evento_id')
-      .in('categoria_id', categoriaIds)
-      .neq('evento_id', eventoId)
-      .limit(limit * 3)
-
-    const idsCategoria = [...new Set((eventiIds ?? []).map(e => e.evento_id))]
-    if (idsCategoria.length) {
-      const { data, error } = await sb
-        .from('eventi')
-        .select(EVENTO_SELECT)
-        .in('id', idsCategoria)
-        .eq('stato', 'approvato')
-        .limit(limit)
-
-      if (error) console.error('getEventiCorrelati (categoria):', error)
-      for (const r of data ?? []) {
-        righe.push(r as Record<string, unknown>)
-        idsVisti.add((r as Record<string, unknown>).id as string)
-      }
+  const oggi = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' })
+  const nonConcluso = `data_inizio.gte.${oggi}T00:00:00,data_fine.gte.${oggi}T00:00:00`
+  const aggiungi = (data: unknown[] | null) => {
+    for (const r of (data ?? []) as Record<string, unknown>[]) {
+      if (righe.length >= limit || idsVisti.has(r.id as string)) continue
+      righe.push(r)
+      idsVisti.add(r.id as string)
     }
   }
 
-  // 2) Se non bastano, completa con altri eventi dello stesso comune —
-  // esclusi quelli già trovati — ordinati per data più vicina.
-  if (righe.length < limit && geoNodoId) {
-    const mancano = limit - righe.length
-    const { data, error } = await sb
+  // Ordine di preferenza: prima gli eventi che INIZIANO da oggi in poi (quelli in
+  // corso da settimane, come corsi e mostre, solo dopo), prima la stessa categoria
+  // nello stesso comune, poi la stessa categoria altrove, poi il resto.
+  const tentativi: Array<{ categoria: boolean; comune: boolean; soloFuturi: boolean }> = [
+    { categoria: true, comune: true, soloFuturi: true },
+    { categoria: true, comune: false, soloFuturi: true },
+    { categoria: false, comune: true, soloFuturi: true },
+    { categoria: true, comune: false, soloFuturi: false },
+    { categoria: false, comune: false, soloFuturi: true },
+  ]
+  for (const t of tentativi) {
+    if (righe.length >= limit) break
+    if (t.categoria && !categoriaIds.length) continue
+    if (t.comune && !geoNodoId) continue
+    let q = sb
       .from('eventi')
-      .select(EVENTO_SELECT)
-      .eq('geo_nodo_id', geoNodoId)
+      // «filtro»: secondo collegamento alla tabella ponte, solo per filtrare per categoria
+      .select(t.categoria ? `${EVENTO_SELECT}, filtro:eventi_categorie!inner(categoria_id)` : EVENTO_SELECT)
       .eq('stato', 'approvato')
       .not('id', 'in', `(${[...idsVisti].join(',')})`)
-      .order('data_inizio', { ascending: true })
-      .limit(mancano)
-
-    if (error) console.error('getEventiCorrelati (comune):', error)
-    for (const r of data ?? []) righe.push(r as Record<string, unknown>)
+    if (t.categoria) q = q.in('filtro.categoria_id', categoriaIds)
+    if (t.comune) q = q.eq('geo_nodo_id', geoNodoId!)
+    q = t.soloFuturi ? q.gte('data_inizio', `${oggi}T00:00:00`) : q.or(nonConcluso)
+    const { data, error } = await q.order('data_inizio', { ascending: true }).limit(limit)
+    if (error) console.error('getEventiCorrelati:', error)
+    aggiungi(data)
   }
 
-  return righe.map(r => mapEvento(flattenCategorie(r), lang))
+  return righe.map(r => {
+    const { filtro: _filtro, ...resto } = r
+    return mapEvento(flattenCategorie(resto), lang)
+  })
 }
 
 // ─── Query admin ────────────────────────────────────────────────────────────
