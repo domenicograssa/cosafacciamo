@@ -110,14 +110,11 @@ export default function HomepageClient({ eventiOggi, categorie, comuni, articoli
 
         {/* content */}
         <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 w-full py-14 text-center">
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-tight">
-            {t.home.hero.includes('?')
-              ? <>{t.home.hero.split('?')[0]}<span className="text-amber-400">?</span></>
-              : t.home.hero}
-          </h1>
-          <p className="mt-3 text-white/80 text-lg">
+          {/* Il titolo grande «che facciamo oggi?» è stato tolto su richiesta di
+              Domenico (8/12/2026): la frase descrittiva resta come titolo della pagina. */}
+          <h1 className="text-white/90 text-lg sm:text-xl font-medium">
             {t.home.subtitle}
-          </p>
+          </h1>
 
           <div className="mt-6">
             <SearchBar comuni={comuni} />
