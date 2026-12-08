@@ -12,6 +12,7 @@ interface FiltriState {
   categorie: string[]
   comune: string
   soloGratuite: boolean
+  soloInverno: boolean
 }
 
 interface AttivitaListProps {
@@ -19,14 +20,17 @@ interface AttivitaListProps {
   categorie: Categoria[]
   comuni: GeoNodo[]
   titoloIniziale?: string
+  /** Da novembre a marzo: mostra la fascia «Da fare in inverno». */
+  mostraInverno?: boolean
 }
 
-export default function AttivitaList({ attivita, categorie, comuni, titoloIniziale }: AttivitaListProps) {
+export default function AttivitaList({ attivita, categorie, comuni, titoloIniziale, mostraInverno = false }: AttivitaListProps) {
   const { t, lang } = useLang()
   const [filtri, setFiltri] = useState<FiltriState>({
     categorie: [],
     comune: '',
     soloGratuite: false,
+    soloInverno: false,
   })
   const [filtroAperto, setFiltroAperto] = useState(false)
 
@@ -35,6 +39,7 @@ export default function AttivitaList({ attivita, categorie, comuni, titoloInizia
       if (filtri.categorie.length > 0 && !a.categorie.some(c => filtri.categorie.includes(c.slug))) return false
       if (filtri.comune && a.geoNodo.slug !== filtri.comune) return false
       if (filtri.soloGratuite && !a.gratuito) return false
+      if (filtri.soloInverno && !a.inverno) return false
       return true
     })
   }, [attivita, filtri])
@@ -48,8 +53,10 @@ export default function AttivitaList({ attivita, categorie, comuni, titoloInizia
     }))
   }
 
-  const resetFiltri = () => setFiltri({ categorie: [], comune: '', soloGratuite: false })
-  const haFiltriAttivi = filtri.categorie.length > 0 || filtri.comune || filtri.soloGratuite
+  const resetFiltri = () => setFiltri({ categorie: [], comune: '', soloGratuite: false, soloInverno: false })
+  const haFiltriAttivi = filtri.categorie.length > 0 || filtri.comune || filtri.soloGratuite || filtri.soloInverno
+  const invernali = attivita.filter(a => a.inverno)
+  const en = lang === 'en'
 
   const PannelloFiltri = () => (
     <div className="space-y-6">
@@ -80,6 +87,21 @@ export default function AttivitaList({ attivita, categorie, comuni, titoloInizia
           <span className="text-sm font-medium text-gray-700">{t.activity.freeOnly}</span>
         </label>
       </div>
+
+      {/* Inverno */}
+      {invernali.length > 0 && (
+        <div>
+          <label className="flex items-center gap-3 cursor-pointer">
+            <div
+              onClick={() => setFiltri(p => ({ ...p, soloInverno: !p.soloInverno }))}
+              className={`w-10 h-6 rounded-full transition-colors ${filtri.soloInverno ? 'bg-sky-600' : 'bg-gray-200'} relative`}
+            >
+              <div className={`absolute top-1 w-4 h-4 rounded-full bg-white shadow transition-transform ${filtri.soloInverno ? 'translate-x-5' : 'translate-x-1'}`} />
+            </div>
+            <span className="text-sm font-medium text-gray-700">{en ? '❄️ Good in winter' : '❄️ Adatte all\'inverno'}</span>
+          </label>
+        </div>
+      )}
 
       {/* Categorie */}
       <div>
@@ -116,6 +138,33 @@ export default function AttivitaList({ attivita, categorie, comuni, titoloInizia
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+      {/* ─── DA FARE IN INVERNO (novembre-marzo) ─────────────────────── */}
+      {mostraInverno && invernali.length > 0 && !haFiltriAttivi && (
+        <section className="mb-10 rounded-3xl bg-gradient-to-br from-sky-50 via-white to-amber-50 border border-sky-100 p-5 sm:p-8">
+          <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
+            <div>
+              <h2 className="text-3xl sm:text-4xl font-normal text-gray-900">
+                <span aria-hidden="true">❄️ </span>{en ? <>Things to do <strong className="font-bold">in winter</strong></> : <>Da fare <strong className="font-bold">in inverno</strong></>}
+              </h2>
+              <p className="text-gray-600 mt-1">
+                {en
+                  ? 'Tastings, cooking classes, salt pans and hikes: open even out of season.'
+                  : 'Degustazioni, corsi di cucina, saline e trekking: esperienze aperte anche fuori stagione.'}
+              </p>
+            </div>
+            <button
+              onClick={() => setFiltri(p => ({ ...p, soloInverno: true }))}
+              className="shrink-0 rounded-full bg-sky-700 hover:bg-sky-800 text-white font-semibold text-sm px-5 py-2 transition-colors"
+            >
+              {en ? `See all ${invernali.length} →` : `Vedi tutte le ${invernali.length} →`}
+            </button>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4">
+            {invernali.slice(0, 8).map(a => <ActivityCard key={a.id} attivita={a} />)}
+          </div>
+        </section>
+      )}
 
       {/* Header */}
       <div className="flex items-center justify-between mb-6">

@@ -26,11 +26,17 @@ export default async function CosaFarePage({ params }: { params: Promise<{ lang:
     getComuni(),
   ])
 
+  // Da novembre a marzo in cima compare «Da fare in inverno» (dal 8/12/2026).
+  // Il mese si calcola quando la pagina viene rigenerata (ogni ora): non la rende dinamica.
+  const mese = Number(new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Rome', month: 'numeric' }))
+  const stagioneInvernale = mese >= 11 || mese <= 3
+
   return (
     <AttivitaList
       attivita={attivita}
       categorie={categorie}
       comuni={comuni}
+      mostraInverno={stagioneInvernale}
     />
   )
 }

@@ -52,6 +52,8 @@ export interface Attivita {
     nome: string
     slug: string
   } | null
+  /** Adatta all'inverno (metadata.inverno nel DB): compare in «Da fare in inverno». */
+  inverno?: boolean
 }
 
 export interface Evento {

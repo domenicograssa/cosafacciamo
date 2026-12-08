@@ -53,6 +53,7 @@ function mapAttivita(row: AttivitaConRelazioni): Attivita {
       ordinamento: c.ordinamento,
     })),
     organizzatore: org ? { id: org.id, nome: org.nome, slug: org.slug } : null,
+    inverno: (r.metadata as { inverno?: boolean } | null)?.inverno === true,
   }
 }
 
