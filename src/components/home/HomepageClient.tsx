@@ -49,9 +49,14 @@ interface Props {
   articoliInEvidenza: Evento[]
   /** Eventi delle feste: la sezione compare solo nella Christmas edition. */
   eventiNatale?: Evento[]
+  /** Eventi visibili nei prossimi 7 giorni, per il titolo «Questa settimana: N eventi». */
+  eventiSettimana?: number
 }
 
-export default function HomepageClient({ eventiOggi, categorie, comuni, articoliInEvidenza, eventiNatale = [] }: Props) {
+// Sotto questa soglia il numero farebbe sembrare il sito vuoto: si mostra il titolo fisso.
+const SOGLIA_NUMERO_EVENTI = 10
+
+export default function HomepageClient({ eventiOggi, categorie, comuni, articoliInEvidenza, eventiNatale = [], eventiSettimana = 0 }: Props) {
   const { t, lang, href } = useLang()
   const [slideIdx, setSlideIdx] = useState(0)
 
@@ -110,11 +115,25 @@ export default function HomepageClient({ eventiOggi, categorie, comuni, articoli
 
         {/* content */}
         <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 w-full py-14 text-center">
-          {/* Il titolo grande «che facciamo oggi?» è stato tolto su richiesta di
-              Domenico (8/12/2026): la frase descrittiva resta come titolo della pagina. */}
-          <h1 className="text-white/90 text-lg sm:text-xl font-medium">
-            {t.home.subtitle}
+          {/* Titolo con il numero di eventi della settimana (scelta di Domenico,
+              8/12/2026, al posto di «che facciamo oggi?»). Il numero si aggiorna da solo
+              a ogni rigenerazione della pagina; sotto soglia resta un titolo fisso. */}
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+            {eventiSettimana >= SOGLIA_NUMERO_EVENTI ? (
+              lang === 'en' ? (
+                <>This week: <span className="text-amber-400">{eventiSettimana} events</span> around Trapani</>
+              ) : (
+                <>Questa settimana: <span className="text-amber-400">{eventiSettimana} eventi</span> a Trapani e dintorni</>
+              )
+            ) : (
+              lang === 'en' ? 'Events and things to do around Trapani' : 'Eventi e cose da fare a Trapani e dintorni'
+            )}
           </h1>
+          <p className="mt-3 text-white/80 text-lg">
+            {lang === 'en'
+              ? 'Festivals, concerts, theatre and shows near you, in Palermo too'
+              : 'Scopri sagre, concerti e spettacoli vicino a te, anche a Palermo'}
+          </p>
 
           <div className="mt-6">
             <SearchBar comuni={comuni} />
