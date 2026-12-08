@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Nunito } from 'next/font/google'
+import { Nunito, Fraunces, Inter } from 'next/font/google'
 import "@/app/globals.css";
 import Navbar from "@/components/layout/Navbar";
 import CookieBanner from "@/components/ui/CookieBanner";
@@ -27,6 +27,22 @@ const nunito = Nunito({
   subsets: ['latin'],
   weight: ['800'],
   variable: '--font-nunito',
+  display: 'swap',
+})
+
+// Identità tipografica (dal 8/12/2026, richiesta di Domenico: «font anonimo»):
+// Fraunces, serif caldo da rivista, per i titoli (h1, h2); Inter per i testi.
+// Regola: grassetto solo per l'accento (numeri, parole chiave), il resto normale.
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  weight: ['400', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-titoli',
+  display: 'swap',
+})
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-testo',
   display: 'swap',
 })
 
@@ -89,7 +105,7 @@ export default function ShellSito({ lang, natalizio = false, children }: { lang:
   return (
     // suppressHydrationWarning: SCRIPT_NATALE aggiunge data-natale a <html>
     // prima che React prenda il controllo della pagina.
-    <html lang={lang} translate="no" className={`h-full notranslate ${nunito.variable}`} suppressHydrationWarning>
+    <html lang={lang} translate="no" className={`h-full notranslate ${nunito.variable} ${fraunces.variable} ${inter.variable}`} suppressHydrationWarning>
       {natalizio && (
         <head>
           <script dangerouslySetInnerHTML={{ __html: SCRIPT_NATALE }} />

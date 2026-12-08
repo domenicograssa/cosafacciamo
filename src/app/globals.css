@@ -52,8 +52,15 @@ html {
 body {
   background: #ffffff;
   color: #171717;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-testo, -apple-system), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Titoli con carattere (Fraunces). Il peso lo decide la pagina: normale per il
+   discorso, grassetto solo per l'accento. */
+h1, h2 {
+  font-family: var(--font-titoli, Georgia), Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.01em;
 }
 
 .line-clamp-2 {

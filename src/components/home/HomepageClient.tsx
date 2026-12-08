@@ -56,6 +56,9 @@ interface Props {
 // Sotto questa soglia il numero farebbe sembrare il sito vuoto: si mostra il titolo fisso.
 const SOGLIA_NUMERO_EVENTI = 10
 
+// Località mostrate nella copertina (le altre in /localita).
+const LOCALITA_IN_EVIDENZA = ['trapani', 'marsala', 'erice', 'mazara-del-vallo', 'castellammare-del-golfo', 'palermo']
+
 export default function HomepageClient({ eventiOggi, categorie, comuni, articoliInEvidenza, eventiNatale = [], eventiSettimana = 0 }: Props) {
   const { t, lang, href } = useLang()
   const [slideIdx, setSlideIdx] = useState(0)
@@ -65,9 +68,7 @@ export default function HomepageClient({ eventiOggi, categorie, comuni, articoli
     return () => clearInterval(t)
   }, [])
 
-  const inEvidenza = eventiOggi.slice(0, 5)
-
-  const gratuiti = eventiOggi.filter(e => e.gratuito).slice(0, 4)
+  const inEvidenza = eventiOggi.slice(0, 8)
 
   return (
     <>
@@ -118,18 +119,21 @@ export default function HomepageClient({ eventiOggi, categorie, comuni, articoli
           {/* Titolo con il numero di eventi della settimana (scelta di Domenico,
               8/12/2026, al posto di «che facciamo oggi?»). Il numero si aggiorna da solo
               a ogni rigenerazione della pagina; sotto soglia resta un titolo fisso. */}
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+          {/* Normale per il discorso, grassetto solo per il numero (scelta di Domenico, 8/12/2026). */}
+          <h1 className="text-4xl sm:text-6xl font-normal text-white leading-[1.1]">
             {eventiSettimana >= SOGLIA_NUMERO_EVENTI ? (
               lang === 'en' ? (
-                <>This week: <span className="text-amber-400">{eventiSettimana} events</span> around Trapani</>
+                <>This week<br /><strong className="font-bold text-amber-400">{eventiSettimana} events</strong><br /><em className="italic text-3xl sm:text-5xl">around Trapani</em></>
               ) : (
-                <>Questa settimana: <span className="text-amber-400">{eventiSettimana} eventi</span> a Trapani e dintorni</>
+                <>Questa settimana<br /><strong className="font-bold text-amber-400">{eventiSettimana} eventi</strong><br /><em className="italic text-3xl sm:text-5xl">a Trapani e dintorni</em></>
               )
             ) : (
-              lang === 'en' ? 'Events and things to do around Trapani' : 'Eventi e cose da fare a Trapani e dintorni'
+              lang === 'en'
+                ? <><strong className="font-bold">Events</strong> and things to do <em className="italic">around Trapani</em></>
+                : <><strong className="font-bold">Eventi</strong> e cose da fare <em className="italic">a Trapani e dintorni</em></>
             )}
           </h1>
-          <p className="mt-3 text-white/80 text-lg">
+          <p className="mt-4 text-white/85 text-lg font-normal">
             {lang === 'en'
               ? 'Festivals, concerts, theatre and shows near you, in Palermo too'
               : 'Scopri sagre, concerti e spettacoli vicino a te, anche a Palermo'}
@@ -139,18 +143,27 @@ export default function HomepageClient({ eventiOggi, categorie, comuni, articoli
             <SearchBar comuni={comuni} />
           </div>
 
-          {/* Città — chip orizzontali */}
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
-            {comuni.map(comune => (
-              <Link
-                key={comune.id}
-                href={href(`/localita/${comune.slug}`)}
-                className="flex items-center gap-1.5 bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white text-sm font-semibold px-4 py-2 rounded-full transition-colors"
-              >
-                <span>📍</span>
-                <span>{comune.nome}</span>
-              </Link>
-            ))}
+          {/* Solo le località principali (prima c'erano tutti i comuni: troppo disordine);
+              le altre sono a un clic, in /localita. */}
+          <div className="mt-5 flex flex-wrap justify-center items-center gap-2">
+            {LOCALITA_IN_EVIDENZA
+              .map(slug => comuni.find(c => c.slug === slug))
+              .filter((c): c is GeoNodo => !!c)
+              .map(comune => (
+                <Link
+                  key={comune.id}
+                  href={href(`/localita/${comune.slug}`)}
+                  className="bg-white/15 hover:bg-white/30 backdrop-blur-sm text-white text-sm font-normal px-4 py-1.5 rounded-full ring-1 ring-white/25 transition-colors"
+                >
+                  {comune.nome}
+                </Link>
+              ))}
+            <Link
+              href={href('/localita')}
+              className="text-sm font-semibold text-amber-300 hover:text-amber-200 px-2 py-1.5 underline-offset-4 hover:underline"
+            >
+              {lang === 'en' ? `All ${comuni.length} places →` : `Tutte le ${comuni.length} località →`}
+            </Link>
           </div>
         </div>
       </section>
@@ -178,7 +191,7 @@ export default function HomepageClient({ eventiOggi, categorie, comuni, articoli
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
               <div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold">
+                <h2 className="text-3xl sm:text-4xl font-semibold">
                   <span aria-hidden="true">🎄 </span>{lang === 'en' ? 'Christmas around Trapani and in Palermo' : 'Natale in provincia di Trapani e a Palermo'}
                 </h2>
                 <p className="text-amber-100/90 mt-1">
@@ -204,7 +217,7 @@ export default function HomepageClient({ eventiOggi, categorie, comuni, articoli
         {articoliInEvidenza.length > 0 && (
           <section>
             <div className="mb-5">
-              <h2 className="text-xl font-bold text-gray-900">{t.home.featured}</h2>
+              <h2 className="text-3xl font-semibold text-gray-900">{t.home.featured}</h2>
               <p className="text-sm text-gray-500 mt-0.5">{t.home.featuredSubtitle}</p>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -213,10 +226,12 @@ export default function HomepageClient({ eventiOggi, categorie, comuni, articoli
           </section>
         )}
 
-        {/* ─── IN EVIDENZA ──────────────────────────────────────────────── */}
+        {/* ─── PROSSIMI EVENTI ──────────────────────────────────────────── */}
+        {/* Prima c'erano due sezioni «Prossimi eventi» con gli stessi eventi, più la
+            colonna «Gratuiti» e tre riquadri generici: tolti l'8/12/2026 (disordine). */}
         <section>
-          <div className="flex items-center justify-between mb-5">
-            <h2 className="text-xl font-bold text-gray-900">
+          <div className="flex items-end justify-between mb-5">
+            <h2 className="text-3xl font-semibold text-gray-900">
               {t.home.upcoming}
             </h2>
             <Link href={href("/eventi")} className="flex items-center gap-1.5 text-sm text-amber-600 font-semibold hover:underline">
@@ -227,7 +242,7 @@ export default function HomepageClient({ eventiOggi, categorie, comuni, articoli
             </Link>
           </div>
           {inEvidenza.length > 0 ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
               {inEvidenza.map(evento => <EventCard key={evento.id} evento={evento} />)}
             </div>
           ) : (
@@ -241,46 +256,6 @@ export default function HomepageClient({ eventiOggi, categorie, comuni, articoli
           )}
         </section>
 
-        {/* ─── PROSSIMI + GRATUITI ──────────────────────────────────────── */}
-        <div className="grid lg:grid-cols-3 gap-10">
-          <div className="lg:col-span-2">
-            <h2 className="text-xl font-bold text-gray-900 mb-5">{t.home.upcoming}</h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-              {eventiOggi.slice(0, 6).map(evento => <EventCard key={evento.id} evento={evento} />)}
-            </div>
-          </div>
-
-          <div>
-            <div className="flex items-center justify-between mb-5">
-              <h2 className="text-xl font-bold text-gray-900">{t.event.free}</h2>
-              <Link href={href("/eventi?gratuiti=true")} className="text-sm text-amber-600 font-semibold hover:underline">{t.home.seeAll}</Link>
-            </div>
-            {gratuiti.length > 0 ? (
-              <div className="space-y-4">
-                {gratuiti.map(evento => <EventCard key={evento.id} evento={evento} compact />)}
-              </div>
-            ) : (
-              <p className="text-sm text-gray-400">{t.home.noEvents}</p>
-            )}
-          </div>
-        </div>
-
-        {/* ─── CTA ──────────────────────────────────────────────────────── */}
-        <section className="grid sm:grid-cols-3 gap-4">
-          {[
-            { icon: '📣', titolo: t.publish.title,    testo: t.publish.subtitle },
-            { icon: '🔔', titolo: lang === 'en' ? 'Always up to date'   : 'Sempre aggiornato',  testo: lang === 'en' ? 'New events and activities selected every day.' : 'Ogni giorno nuovi eventi e attività selezionati.' },
-            { icon: '📍', titolo: lang === 'en' ? 'Wherever you are'    : 'Ovunque tu sia',     testo: lang === 'en' ? 'Search near you and discover what to do around.' : 'Cerca vicino a te e scopri cosa fare intorno.' },
-          ].map(item => (
-            <div key={item.titolo} className="flex items-start gap-4 bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
-              <span className="text-3xl shrink-0">{item.icon}</span>
-              <div>
-                <p className="font-bold text-gray-900 text-sm">{item.titolo}</p>
-                <p className="text-gray-500 text-sm mt-0.5">{item.testo}</p>
-              </div>
-            </div>
-          ))}
-        </section>
       </div>
     </>
   )
