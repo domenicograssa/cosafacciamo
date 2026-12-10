@@ -37,6 +37,20 @@ export interface EsitoCandidato {
   errore?: string
 }
 
+/** Scarta i link che puntano a un file (foto, video…) invece che a una pagina: la ricerca
+ *  a volte propone come «sito ufficiale» l'immagine trovata sul sito (Custonaci, dicembre 2026). */
+export function linkPagina(url?: string): string | null {
+  const u = url?.trim()
+  if (!u) return null
+  try {
+    const percorso = decodeURIComponent(new URL(u).pathname).toLowerCase()
+    if (/\.(jpe?g|png|gif|webp|avif|svg|bmp|tiff?|heic|mp4|mov)$/.test(percorso)) return null
+  } catch {
+    return null
+  }
+  return u
+}
+
 export function slugify(testo: string): string {
   return testo
     .normalize('NFD')
@@ -112,8 +126,8 @@ export async function inserisciCandidati(
           gratuito: c.gratuito ?? false,
           prezzo_min: !c.gratuito && c.prezzoMin != null ? c.prezzoMin : null,
           prezzo_max: !c.gratuito && c.prezzoMax != null ? c.prezzoMax : null,
-          url_biglietti: c.urlBiglietti || null,
-          sito_ufficiale: c.sitoUfficiale || null,
+          url_biglietti: linkPagina(c.urlBiglietti),
+          sito_ufficiale: linkPagina(c.sitoUfficiale),
           fonte_ricerca: c.fonteRicerca,
           stato: 'in_revisione',
           pubblicato_il: null,
