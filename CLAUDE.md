@@ -141,7 +141,8 @@ Vercel li rifiuta nelle intestazioni HTTP (successo il 29/9/2026 con `CRON_SECRE
   Altri campi in `metadata` (dal 10/12/2026, componente `SchedaAttivita.tsx`):
   `foto_credito {testo, url}` (credito sotto la foto, obbligatorio per foto concesse dalle
   aziende), `esperienze [{titolo, testo, durata}]` (riquadri), `nota_prezzo` (testo al posto
-  del prezzo). L'organizzatore tecnico «Redazione moesco» non viene mostrato.
+  del prezzo), `galleria [{url, alt, credito}]` (altre foto, mostrate intere; Gorghi Tondi ne ha 4
+  di Walter Parrinello in `public/attivita/gorghi-tondi-*`). L'organizzatore tecnico «Redazione moesco» non viene mostrato.
   **Anteprima riservata** di una scheda in bozza: `https://www.moesco.it/anteprima/cosa-fare/<id>`
   (noindex, in robots.txt, legge con la service role). Si usa per far approvare le schede
   alle aziende prima di pubblicarle (Gorghi Tondi, 10/12/2026).

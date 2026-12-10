@@ -58,6 +58,7 @@ function mapAttivita(row: AttivitaConRelazioni): Attivita {
     fotoCredito: meta?.foto_credito?.testo ? meta.foto_credito : null,
     esperienze: Array.isArray(meta?.esperienze) ? meta!.esperienze : [],
     notaPrezzo: meta?.nota_prezzo ?? null,
+    galleria: Array.isArray(meta?.galleria) ? meta!.galleria : [],
   }
 }
 
@@ -66,6 +67,7 @@ interface MetadataAttivita {
   foto_credito?: { testo: string; url?: string }
   esperienze?: Array<{ titolo: string; testo: string; durata?: string }>
   nota_prezzo?: string
+  galleria?: Array<{ url: string; alt: string; credito?: string }>
 }
 
 const ATTIVITA_SELECT = `
