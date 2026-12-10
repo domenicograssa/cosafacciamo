@@ -138,6 +138,17 @@ Vercel li rifiuta nelle intestazioni HTTP (successo il 29/9/2026 con `CRON_SECRE
   mostra le attività con `metadata.inverno = true` (29 segnate a mano: degustazioni,
   corsi di cucina, saline, trekking, Mozia; escluse barche in mare aperto, sub, SUP).
   Nuova attività adatta all'inverno → aggiungi `"inverno": true` nel suo `metadata`.
+  Altri campi in `metadata` (dal 10/12/2026, componente `SchedaAttivita.tsx`):
+  `foto_credito {testo, url}` (credito sotto la foto, obbligatorio per foto concesse dalle
+  aziende), `esperienze [{titolo, testo, durata}]` (riquadri), `nota_prezzo` (testo al posto
+  del prezzo). L'organizzatore tecnico «Redazione moesco» non viene mostrato.
+  **Anteprima riservata** di una scheda in bozza: `https://www.moesco.it/anteprima/cosa-fare/<id>`
+  (noindex, in robots.txt, legge con la service role). Si usa per far approvare le schede
+  alle aziende prima di pubblicarle (Gorghi Tondi, 10/12/2026).
+  **Consenso foto** (dicembre 2026): foto prese dai siti delle aziende solo dopo il loro sì
+  per email. Saline Culcasi ha concesso 4 foto (in `public/attivita/saline-culcasi-*`);
+  «Rituale dell'Oro Bianco» non è più proposto: scheda archiviata e redirect 301 in
+  `next.config.ts`; la foto `featured/7.jpg` delle Saline non va mai usata.
 - **Deployment Storage di Vercel** (10 GB sul piano Hobby, al 75% l'8/12/2026): ogni deploy
   è una copia completa di ~1.800 pagine. Raggruppa le pubblicazioni; oltre il limite Vercel
   cancella da solo i deploy più vecchi (il sito resta online).

@@ -4,6 +4,7 @@ Allow: /
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /accedi
+Disallow: /anteprima
 Disallow: /registrati
 Disallow: /pubblica
 Disallow: /api/

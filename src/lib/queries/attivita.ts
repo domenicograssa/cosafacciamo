@@ -15,6 +15,7 @@ function mapAttivita(row: AttivitaConRelazioni): Attivita {
   // "cast a Record" già usato in queries/eventi.ts per fonte_ricerca ecc.
   const r = row as unknown as Record<string, unknown>
   const org = r.organizzatori as { id: string; nome: string; slug: string } | null
+  const meta = r.metadata as MetadataAttivita | null
 
   return {
     id: row.id,
@@ -53,8 +54,18 @@ function mapAttivita(row: AttivitaConRelazioni): Attivita {
       ordinamento: c.ordinamento,
     })),
     organizzatore: org ? { id: org.id, nome: org.nome, slug: org.slug } : null,
-    inverno: (r.metadata as { inverno?: boolean } | null)?.inverno === true,
+    inverno: meta?.inverno === true,
+    fotoCredito: meta?.foto_credito?.testo ? meta.foto_credito : null,
+    esperienze: Array.isArray(meta?.esperienze) ? meta!.esperienze : [],
+    notaPrezzo: meta?.nota_prezzo ?? null,
   }
+}
+
+interface MetadataAttivita {
+  inverno?: boolean
+  foto_credito?: { testo: string; url?: string }
+  esperienze?: Array<{ titolo: string; testo: string; durata?: string }>
+  nota_prezzo?: string
 }
 
 const ATTIVITA_SELECT = `
@@ -118,6 +129,27 @@ export async function getAttivitaBySlug(slug: string): Promise<Attivita | null> 
     .eq('stato', 'pubblicato')
     .single()
 
+  if (error || !data) return null
+  return mapAttivita(flattenCategorie(data as Record<string, unknown>))
+}
+
+/**
+ * Anteprima riservata di una scheda NON pubblicata (bozza), letta per id con la
+ * service role: serve a mandare l'anteprima all'azienda prima della pubblicazione
+ * (pagina /anteprima/cosa-fare/[id], non indicizzata e non collegata). Dal 10/12/2026.
+ */
+export async function getAttivitaPerAnteprima(id: string): Promise<Attivita | null> {
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null
+  const sb = createSupabaseClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY!,
+    { auth: { autoRefreshToken: false, persistSession: false } }
+  )
+  const { data, error } = await sb
+    .from('attivita')
+    .select(ATTIVITA_SELECT)
+    .eq('id', id)
+    .single()
   if (error || !data) return null
   return mapAttivita(flattenCategorie(data as Record<string, unknown>))
 }

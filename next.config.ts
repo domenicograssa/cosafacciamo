@@ -64,6 +64,14 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // «Rituale dell'Oro Bianco» (Saline Culcasi) non è più proposto: scheda
+      // archiviata il 10/12/2026, i vecchi link portano a un'altra esperienza
+      // delle stesse saline. 301 come richiesto da Domenico.
+      ...['', '/en', '/it'].map(prefisso => ({
+        source: `${prefisso}/cosa-fare/rituale-dell-oro-bianco-massaggio-all-acqua-madre-nella-salina`,
+        destination: `${prefisso === '/en' ? '/en' : ''}/cosa-fare/visita-guidata-alle-saline-di-trapani-e-al-museo-del-sale`,
+        statusCode: 301 as const,
+      })),
       // Il vecchio dominio Vercel (prima del passaggio a moesco.it) restava online
       // in parallelo a www.moesco.it, servendo contenuto duplicato a Google.
       // Redirect 308 verso il dominio definitivo, preservando path e query string.
