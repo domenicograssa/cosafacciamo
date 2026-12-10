@@ -60,6 +60,8 @@ export interface Attivita {
   esperienze?: Array<{ titolo: string; testo: string; durata?: string }>
   /** Testo al posto del prezzo, es. «Tariffe sulla piattaforma ufficiale» (metadata.nota_prezzo). */
   notaPrezzo?: string | null
+  /** Altre foto (metadata.galleria), mostrate per intero sotto le esperienze, ognuna col suo credito. */
+  galleria?: Array<{ url: string; alt: string; credito?: string }>
 }
 
 export interface Evento {

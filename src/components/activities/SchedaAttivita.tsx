@@ -91,6 +91,23 @@ export default function SchedaAttivita({ attivita, correlate, lang, paginaUrl }:
               </div>
             )}
 
+            {attivita.galleria && attivita.galleria.length > 0 && (
+              <div className="mt-6">
+                {/* Foto mostrate per intero (niente ritagli): colonne che seguono le proporzioni originali. */}
+                <div className="columns-2 gap-3">
+                  {attivita.galleria.map(f => (
+                    <figure key={f.url} className="mb-3 break-inside-avoid">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={f.url} alt={f.alt} loading="lazy" className="w-full h-auto rounded-xl" />
+                      {(f.credito || attivita.fotoCredito?.testo) && (
+                        <figcaption className="mt-1 text-[11px] text-gray-500">{f.credito || attivita.fotoCredito?.testo}</figcaption>
+                      )}
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/*
               Trasparenza sui contenuti di origine automatizzata — stesso
               trattamento riservato agli eventi (vedi eventi/[slug]/page.tsx):
