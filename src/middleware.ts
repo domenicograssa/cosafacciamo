@@ -51,7 +51,7 @@ function isAdmin(email: string | undefined): boolean {
 //
 // La lingua scelta viene passata ai Server Component tramite un header di
 // richiesta interno (LANG_HEADER), non tramite cookie.
-const PREFISSI_ESCLUSI_DA_I18N = ['/admin', '/dashboard', '/accedi', '/api', '/_next']
+const PREFISSI_ESCLUSI_DA_I18N = ['/admin', '/dashboard', '/accedi', '/anteprima', '/api', '/_next']
 // File di public/ (immagini, sw.js, verifica Google .html…): mai riscritti in /it/…,
 // altrimenti darebbero 404.
 const ESTENSIONI_STATICHE = /\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|css|js|map|txt|xml|json|webmanifest|woff|woff2|ttf|html|pdf|mp4|webm|mp3)$/i

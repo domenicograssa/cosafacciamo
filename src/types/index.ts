@@ -54,6 +54,12 @@ export interface Attivita {
   } | null
   /** Adatta all'inverno (metadata.inverno nel DB): compare in «Da fare in inverno». */
   inverno?: boolean
+  /** Credito della foto (metadata.foto_credito): testo e link, mostrati sotto l'immagine. */
+  fotoCredito?: { testo: string; url?: string } | null
+  /** Esperienze proposte, mostrate come riquadri (metadata.esperienze). */
+  esperienze?: Array<{ titolo: string; testo: string; durata?: string }>
+  /** Testo al posto del prezzo, es. «Tariffe sulla piattaforma ufficiale» (metadata.nota_prezzo). */
+  notaPrezzo?: string | null
 }
 
 export interface Evento {
