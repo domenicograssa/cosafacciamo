@@ -180,14 +180,18 @@ export async function GET(req: NextRequest) {
 
   // ── Dedup: eventi già a DB per il comune, TUTTI gli stati (service role) ──
   const { data: geo } = await sb
-    .from('geo_nodi').select('id').eq('slug', comune.slug).eq('tipo', 'comune').maybeSingle()
+    .from('geo_nodi').select('id, path').eq('slug', comune.slug).eq('tipo', 'comune').maybeSingle()
   if (!geo) {
     return NextResponse.json({ ok: false, errore: `Comune "${comune.slug}" non trovato in geo_nodi.` }, { status: 500 })
   }
-  const geoId = (geo as { id: string }).id
+  const { path: geoPath } = geo as { id: string; path: string }
+  // Il comune e le sue frazioni (nodi 'quartiere' come Selinunte o Aspra): gli eventi
+  // spostati su una frazione devono contare come doppioni del comune (15/12/2026).
+  const { data: nodi } = await sb.from('geo_nodi').select('id').like('path', `${geoPath}%`)
+  const geoIds = ((nodi ?? []) as Array<{ id: string }>).map(n => n.id)
   const { data: righe } = await sb
     .from('eventi').select('titolo, data_inizio')
-    .eq('geo_nodo_id', geoId)
+    .in('geo_nodo_id', geoIds)
     .gte('data_inizio', aggiungiGiorni(oggi, -60))
   const esistenti = ((righe ?? []) as Array<{ titolo: string; data_inizio: string }>)
     .map(r => ({ titolo: r.titolo, data: r.data_inizio.slice(0, 10) }))

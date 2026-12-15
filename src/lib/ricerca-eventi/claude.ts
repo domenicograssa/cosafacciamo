@@ -45,7 +45,7 @@ export interface ContestoRicerca {
 }
 
 export function promptDiSistema(): string {
-  return `Sei il ricercatore di eventi del portale "moesco" (www.moesco.it), che racconta gli eventi della provincia di Trapani e di Palermo città. Proponi eventi REALI e VERIFICATI che finiranno in una coda di revisione umana: non vengono mai pubblicati automaticamente.
+  return `Sei il ricercatore di eventi del portale "moesco" (www.moesco.it), che racconta gli eventi della provincia di Trapani, di Palermo città e di Bagheria. Proponi eventi REALI e VERIFICATI che finiranno in una coda di revisione umana: non vengono mai pubblicati automaticamente.
 
 REGOLA PIÙ IMPORTANTE: MAI INVENTARE.
 Ogni evento deve avere una fonte reale che hai effettivamente trovato con la ricerca web in questa sessione, con una data 2026 esplicita e chiara. Se una fonte è ambigua, sembra riciclata da un anno precedente, o non trovi un calendario vero, NON proporre l'evento. Meglio zero eventi che un evento con dati inventati o incerti. Il campo fonteRicerca deve essere l'URL esatto di un risultato che hai visto.
@@ -90,7 +90,7 @@ export function promptUtente(ctx: ContestoRicerca): string {
     ? ctx.eventiEsistenti.map(e => `- ${e.data}: ${e.titolo}`).join('\n')
     : '(nessuno)'
   const categorie = ctx.categorie.map(c => `${c.slug} (${c.nome})`).join(', ')
-  return `Oggi è ${ctx.oggiIso}. Cerca eventi nel comune di ${ctx.comune.nome} (provincia di ${ctx.comune.slug === 'palermo' ? 'Palermo' : 'Trapani'}, Sicilia) che iniziano tra il ${ctx.oggiIso} e il ${ctx.fineFinestraIso}.
+  return `Oggi è ${ctx.oggiIso}. Cerca eventi nel comune di ${ctx.comune.nome} (provincia di ${ctx.comune.provincia ?? 'Trapani'}, Sicilia) che iniziano tra il ${ctx.oggiIso} e il ${ctx.fineFinestraIso}.
 
 Eventi GIÀ presenti sul portale per questo comune (qualunque stato): non riproporli, nemmeno con titolo leggermente diverso.
 ${esistenti}

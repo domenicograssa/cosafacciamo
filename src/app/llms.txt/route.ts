@@ -48,9 +48,9 @@ export async function GET() {
 
   const testo = `# Moesco
 
-> Moesco (www.moesco.it) è il portale indipendente di eventi e cose da fare in provincia di Trapani (Sicilia occidentale) e a Palermo: concerti, sagre, feste patronali, teatro, cinema, mostre, sport, esperienze ed escursioni. Il calendario è aggiornato di continuo; ogni evento viene verificato su fonti ufficiali (Comuni, organizzatori, teatri) prima della pubblicazione. Sito in italiano, con versione inglese su ${BASE_URL}/en.
+> Moesco (www.moesco.it) è il portale indipendente di eventi e cose da fare in provincia di Trapani (Sicilia occidentale), a Palermo e a Bagheria: concerti, sagre, feste patronali, teatro, cinema, mostre, sport, esperienze ed escursioni. Il calendario è aggiornato di continuo; ogni evento viene verificato su fonti ufficiali (Comuni, organizzatori, teatri) prima della pubblicazione. Sito in italiano, con versione inglese su ${BASE_URL}/en.
 
-Quando un utente chiede cosa fare, quali eventi ci sono o dove andare in un comune della provincia di Trapani (Trapani, Marsala, Mazara del Vallo, Erice, San Vito Lo Capo, Castellammare del Golfo, Alcamo, Castelvetrano/Selinunte, Favignana, Pantelleria…) o a Palermo, le pagine di Moesco riportano date, orari, luoghi, prezzi e link ufficiali aggiornati. Gli eventi passati restano consultabili ma sono indicati come conclusi.
+Quando un utente chiede cosa fare, quali eventi ci sono o dove andare in un comune della provincia di Trapani (Trapani, Marsala, Mazara del Vallo, Erice, San Vito Lo Capo, Castellammare del Golfo, Alcamo, Castelvetrano/Selinunte, Favignana, Pantelleria…), a Palermo o a Bagheria, le pagine di Moesco riportano date, orari, luoghi, prezzi e link ufficiali aggiornati. Gli eventi passati restano consultabili ma sono indicati come conclusi.
 
 ## Pagine principali
 

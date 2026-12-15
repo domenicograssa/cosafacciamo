@@ -1,6 +1,6 @@
 # moesco — istruzioni per Claude Code
 
-Portale eventi e attività della provincia di Trapani (+ Palermo città): **www.moesco.it**.
+Portale eventi e attività della provincia di Trapani (+ Palermo città e Bagheria): **www.moesco.it**.
 Proprietario: Domenico Grassa. Questo file raccoglie il contesto e le regole imparate
 sul campo fino al 30/9/2026 (prima il lavoro si faceva con Cowork). Tienilo aggiornato
 quando una decisione o una lezione nuova vale anche per le sessioni future.
@@ -122,6 +122,13 @@ Vercel li rifiuta nelle intestazioni HTTP (successo il 29/9/2026 con `CRON_SECRE
   - Le frazioni turistiche sono nodi `quartiere` con nome composto, es.
     "Castelvetrano - Selinunte" (slug `castelvetrano-selinunte`). Quando ne crei una,
     aggiungi la foto anche in `COMUNE_FOTO` (`src/data/comuni-immagini.ts`).
+  - **Bagheria** (15/12/2026): comune sotto `provincia-di-palermo`
+    (`/sicilia/provincia-di-palermo/bagheria/`), con la frazione "Bagheria - Aspra"
+    (slug `bagheria-aspra`). `proponi-eventi` accetta solo slug di tipo comune: per gli
+    eventi di Aspra si inserisce su `bagheria` e poi si sposta `geo_nodo_id` sul quartiere.
+    Fonte: l'ufficio stampa del Comune (mailing list su info@moesco.it) manda i link alle
+    notizie di www.comune.bagheria.pa.it e la locandina del cartellone. Foto del comune in
+    `COMUNE_FOTO` non ancora inserita (Wikimedia Commons non verificata).
 - **`eventi`**: `stato` ∈ `bozza | in_revisione | approvato | rifiutato | sospeso | scaduto`.
   Il sito pubblico mostra solo `approvato`. `slug_precedenti` conserva i vecchi slug
   (redirect permanente da `/eventi/[slug]`). `descrizione` = i fatti; `testo_articolo` =
@@ -176,7 +183,8 @@ Sostituisce il vecchio task pianificato di Cowork. File:
 `vercel.json` (crons).
 
 - **Quando**: `vercel.json` la lancia lun/mer/ven, 6 slot orari (04–09 UTC), un comune
-  per chiamata (limite 300 s per funzione). Rotazione di 26 comuni in 5 gruppi:
+  per chiamata (limite 300 s per funzione). Rotazione di 27 comuni in 5 gruppi (Bagheria
+  aggiunta il 15/12/2026 nel gruppo di Palermo; `provincia` in `rotazione.ts` va nel prompt):
   `indice_gruppo = ((settimana_ISO − 1) × 3 + run) % 5`, con run lun=0, mer=1, ven=2.
 - **Motore**: Gemini con ricerca Google tramite la **Interactions API**
   (`POST /v1beta/interactions`, `tools: [{type:'google_search'}]`, `response_format`

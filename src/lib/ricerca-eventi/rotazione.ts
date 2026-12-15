@@ -1,5 +1,5 @@
 // Rotazione dei comuni per la ricerca automatica eventi.
-// 26 comuni (25 provincia di Trapani + Palermo città) in 5 gruppi; il cron gira
+// 27 comuni (25 provincia di Trapani + Palermo città + Bagheria, dal 15/12/2026) in 5 gruppi; il cron gira
 // lun/mer/ven e la rotazione avanza a ogni esecuzione, così in ~9 giorni
 // (5 esecuzioni) si coprono tutti i comuni.
 //   indice_run    = (settimana_ISO - 1) * 3 + run_in_settimana   (lun=0, mer=1, ven=2)
@@ -8,6 +8,8 @@
 export interface Comune {
   nome: string
   slug: string
+  /** Provincia per il prompt di ricerca; se assente è Trapani. */
+  provincia?: string
 }
 
 export const GRUPPI: Comune[][] = [
@@ -30,8 +32,9 @@ export const GRUPPI: Comune[][] = [
     { nome: 'Mazara del Vallo', slug: 'mazara-del-vallo' },
     { nome: 'Misiliscemi', slug: 'misiliscemi' },
     { nome: 'Paceco', slug: 'paceco' },
-    { nome: 'Palermo', slug: 'palermo' },
+    { nome: 'Palermo', slug: 'palermo', provincia: 'Palermo' },
     { nome: 'Pantelleria', slug: 'pantelleria' },
+    { nome: 'Bagheria', slug: 'bagheria', provincia: 'Palermo' },
   ],
   [
     { nome: 'Partanna', slug: 'partanna' },
