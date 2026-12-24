@@ -7,7 +7,7 @@ import { getCategorie } from '@/lib/queries/categorie'
 // secondo la proposta https://llmstxt.org: cos'è moesco, quali pagine leggere,
 // comuni coperti e prossimi eventi approvati. Rigenerato ogni ora dal DB.
 
-export const revalidate = 3600
+export const revalidate = 86400 // 24 ore (risparmio CPU Vercel)
 
 const BASE_URL = 'https://www.moesco.it'
 const GIORNI_EVENTI = 60

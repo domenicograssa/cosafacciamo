@@ -5,7 +5,7 @@ import { getCategorie } from '@/lib/queries/categorie'
 import { getComuni } from '@/lib/queries/geo'
 import { langDaParams } from '@/lib/i18n/getLang'
 
-export const revalidate = 300 // ricarica ogni 5 minuti
+export const revalidate = 3600 // 1 ora: approvazioni e modifiche dal pannello la aggiornano subito
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const lang = await langDaParams(params)

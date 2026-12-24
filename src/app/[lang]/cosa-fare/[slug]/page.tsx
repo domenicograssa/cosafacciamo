@@ -6,7 +6,7 @@ import SchedaAttivita from '@/components/activities/SchedaAttivita'
 
 const SITE_URL = 'https://www.moesco.it'
 
-export const revalidate = 3600
+export const revalidate = 86400 // 24 ore (risparmio CPU Vercel)
 
 // Pre-builda tutte le pagine attività al deploy, come per gli eventi
 export async function generateStaticParams({ params }: { params: Promise<{ lang: string }> }) {

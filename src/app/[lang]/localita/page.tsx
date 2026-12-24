@@ -5,7 +5,7 @@ import { COMUNE_IMMAGINI } from '@/data/comuni-immagini'
 import { langDaParams } from '@/lib/i18n/getLang'
 import { localizzaPath } from '@/lib/i18n/lang-header'
 
-export const revalidate = 3600
+export const revalidate = 21600 // 6 ore (risparmio CPU Vercel)
 
 export const metadata = {
   title: 'Comuni della provincia di Trapani e dintorni',

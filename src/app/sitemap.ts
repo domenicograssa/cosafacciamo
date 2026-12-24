@@ -3,7 +3,7 @@ import { createClient } from '@supabase/supabase-js'
 
 const BASE_URL = 'https://www.moesco.it'
 
-export const revalidate = 3600 // rigenera ogni ora
+export const revalidate = 86400 // 24 ore (risparmio CPU Vercel)
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sb = createClient(

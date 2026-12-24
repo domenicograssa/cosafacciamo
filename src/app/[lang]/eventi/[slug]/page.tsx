@@ -13,7 +13,7 @@ import { strings, nomeCategoria } from '@/lib/i18n/strings'
 
 const SITE_URL = 'https://www.moesco.it'
 
-export const revalidate = 3600
+export const revalidate = 86400 // 24 ore (risparmio CPU Vercel)
 
 // Pre-builda tutte le pagine evento al deploy → file HTML statici, zero serverless functions
 export async function generateStaticParams({ params }: { params: Promise<{ lang: string }> }) {

@@ -4,7 +4,7 @@ import { getCategorie } from '@/lib/queries/categorie'
 import { getComuni } from '@/lib/queries/geo'
 import { langDaParams } from '@/lib/i18n/getLang'
 
-export const revalidate = 3600
+export const revalidate = 21600 // 6 ore (risparmio CPU Vercel)
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const lang = await langDaParams(params)

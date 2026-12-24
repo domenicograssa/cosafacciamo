@@ -81,6 +81,15 @@ Vercel li rifiuta nelle intestazioni HTTP (successo il 29/9/2026 con `CRON_SECRE
   `Vercel-CDN-Cache-Control` in `next.config.ts` NON funziona su route dinamiche (provato
   il 6/11/2026). Il robots.txt blocca i crawler che non portano visite. Le ricerche
   complete su 26 comuni lanciate a mano consumano CPU: non abusarne.
+- **Sospensione del 24/12/2026**: account Vercel messo in pausa (tutto il sito in 402
+  `DEPLOYMENT_DISABLED`) per aver superato le 4 ore di CPU. Si sblocca solo passando a Pro
+  o aspettando 30 giorni (23/1/2027): nessuna modifica al codice lo riattiva. Vercel avvisa
+  per email al 75% e al 100%, poi sospende dopo 24 ore: a quelle email bisogna reagire subito.
+  Per ridurre i consumi `revalidate` è salito a 1 ora (homepage), 6 ore (elenchi e località),
+  24 ore (schede, sitemap, llms.txt) e i file statici non passano più dal middleware.
+  Non riabbassare questi tempi: le modifiche dal pannello aggiornano le pagine da sole; dopo
+  modifiche dirette su Supabase va chiamato `/api/revalidate?path=…`, altrimenti la scheda
+  resta vecchia fino a 24 ore.
 - Vercel Hobby: **ottimizzazione immagini disattivata** (`images.unoptimized: true` in
   `next.config.ts`, 8/12/2026): aveva esaurito le 100.000 «cache writes» e il 75% delle
   5.000 «transformations» gratuite. Non riattivarla senza controllare Usage su Vercel.

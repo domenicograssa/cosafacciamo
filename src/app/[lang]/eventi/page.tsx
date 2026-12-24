@@ -31,10 +31,10 @@ interface Props {
   params: Promise<{ lang: string }>
 }
 
-// Pagina statica, rigenerata al massimo una volta l'ora (come le schede).
+// Pagina statica, rigenerata al massimo ogni 6 ore.
 // I filtri dell'indirizzo (?comune=…, ?q=… dalla ricerca in homepage) li
 // legge EventiList nel browser: leggerli qui renderebbe la pagina dinamica.
-export const revalidate = 3600
+export const revalidate = 21600 // 6 ore (risparmio CPU Vercel)
 
 export default async function EventiPage({ params }: Props) {
   const lang = await langDaParams(params)

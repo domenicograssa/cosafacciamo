@@ -172,6 +172,10 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon\\.ico).*)',
+    // Immagini, font e altri file di public/ non passano dal middleware: non gli
+    // serve la lingua e ogni passaggio consuma CPU sul piano gratuito di Vercel.
+    // Elenco allineato a ESTENSIONI_STATICHE. Admin e dashboard restano esclusi
+    // dall'eccezione: lì il middleware controlla l'accesso.
+    '/((?!_next/static|_next/image|favicon\\.ico|(?!admin|dashboard|accedi).*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|css|js|map|txt|xml|json|webmanifest|woff|woff2|ttf|html|pdf|mp4|webm|mp3)$).*)',
   ],
 }

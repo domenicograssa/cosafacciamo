@@ -12,7 +12,7 @@ import HeroSlideshow from '@/components/localita/HeroSlideshow'
 import { langDaParams } from '@/lib/i18n/getLang'
 import { strings } from '@/lib/i18n/strings'
 
-export const revalidate = 3600
+export const revalidate = 21600 // 6 ore (risparmio CPU Vercel)
 
 export async function generateStaticParams({ params }: { params: Promise<{ lang: string }> }) {
   const sb = createClient(
