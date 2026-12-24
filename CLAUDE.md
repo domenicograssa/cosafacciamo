@@ -26,8 +26,9 @@ quando una decisione o una lezione nuova vale anche per le sessioni future.
 - **Supabase** (Postgres + Auth + Storage), progetto `irtewoirgrberzlvsxso`.
   Client in `src/lib/supabase/server.ts`: `createClient()` (utente, rispetta RLS) e
   `createAdminClient()` (service role, bypassa RLS, solo server-side).
-- **Vercel** (piano Hobby, progetto `cosafacciamo`, dominio www.moesco.it). Deploy
-  automatico a ogni push su `main`. `netlify.toml` è un residuo: il sito NON è su Netlify.
+- **Netlify** (piano gratuito, progetto `shiny-parfait-4e68fd`): dal 24/12/2026 il sito è
+  qui. Deploy automatico a ogni push su `main`, configurazione in `netlify.toml`.
+  Il vecchio progetto **Vercel** (`cosafacciamo`) è sospeso: vedi «Passaggio a Netlify».
 - Repo GitHub: `domenicograssa/cosafacciamo`.
 - Email: Resend, mittente `info@moesco.it`. Traduzione EN: DeepL (`src/lib/traduzione.ts`).
 
@@ -61,8 +62,6 @@ Vercel li rifiuta nelle intestazioni HTTP (successo il 29/9/2026 con `CRON_SECRE
   membro del team** (es. "Claude"). Il merge della PR su GitHub crea un commit firmato
   da Domenico e la produzione si pubblica regolarmente. Per evitare le email di errore,
   `vercel.json` disattiva le anteprime dei rami `claude/*` (`git.deploymentEnabled`).
-- Il repository è ancora collegato a un vecchio sito Netlify (`shiny-parfait-4e68fd`) che
-  costruisce anteprime delle PR: è un residuo, da scollegare su app.netlify.com.
 - Vercel Hobby: **4 ore di CPU al mese** (Fluid Active CPU), oltre il limite il sito viene
   sospeso; a ottobre-novembre 2026 il consumo era di 6-7 minuti al giorno (~80% del mese).
   Fino al 6/11/2026 tutte le pagine erano dinamiche perché il layout leggeva la lingua
@@ -90,11 +89,12 @@ Vercel li rifiuta nelle intestazioni HTTP (successo il 29/9/2026 con `CRON_SECRE
   Non riabbassare questi tempi: le modifiche dal pannello aggiornano le pagine da sole; dopo
   modifiche dirette su Supabase va chiamato `/api/revalidate?path=…`, altrimenti la scheda
   resta vecchia fino a 24 ore.
-- **Passaggio a Netlify** (deciso da Domenico il 24/12/2026, in corso): il sito Netlify
-  `shiny-parfait-4e68fd` NON è più un residuo, non scollegarlo. Dominio registrato su Aruba:
-  si cambiano solo i record del sito, mai i nameserver (c'è la posta `info@moesco.it`).
-  Da fare: variabili d'ambiente su Netlify e ricerca automatica (i `crons` di `vercel.json`
-  lì non girano). Finché non è scritto qui che è concluso, verifica dove punta il dominio.
+- **Passaggio a Netlify** (24/12/2026): dominio principale `www.moesco.it`, `moesco.it` fa
+  redirect. DNS su Aruba: record A `@` → `75.2.60.5` (prima Vercel, `76.76.21.21`). Mai
+  cambiare i nameserver né attivare Netlify DNS: c'è la posta `info@moesco.it`.
+  **Ancora da fare**: verificare le variabili d'ambiente su Netlify (pannello, email,
+  traduzioni) e adattare la ricerca automatica (i `crons` di `vercel.json` lì non girano).
+  Anche Netlify gratuito ha un limite mensile, oltre il quale il sito va in pausa.
 - Vercel Hobby: **ottimizzazione immagini disattivata** (`images.unoptimized: true` in
   `next.config.ts`, 8/12/2026): aveva esaurito le 100.000 «cache writes» e il 75% delle
   5.000 «transformations» gratuite. Non riattivarla senza controllare Usage su Vercel.
