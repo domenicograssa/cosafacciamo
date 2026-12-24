@@ -3,8 +3,7 @@ import { createAdminClient } from '@/lib/supabase/server'
 
 // ─── Registro delle ricerche automatiche ───
 // Mostra le ultime esecuzioni di /api/cron/ricerca-eventi salvate in
-// ricerche_eventi_log: serve a capire senza i log di Vercel (che durano
-// un'ora) se il cron di lun/mer/ven gira, quali comuni ha cercato e cosa ha
+// ricerche_eventi_log: serve a capire senza i log di Netlify se il cron di lun/mer/ven gira, quali comuni ha cercato e cosa ha
 // trovato. In alto un riquadro dice se l'ultima esecuzione automatica è recente.
 
 const GIORNI_MOSTRATI = 21
@@ -107,7 +106,7 @@ export default async function RegistroRicerchePage() {
             {cronOk ? '✅' : '⚠️'} <strong>Ultima ricerca automatica:</strong>{' '}
             <span className="first-letter:uppercase">{fmtGiorno(ultimaCron.creato_il)}</span> alle {fmtOra(ultimaCron.creato_il)}
             {ultimaCron.comune && <> ({nomeComune(ultimaCron.comune)})</>}
-            {!cronOk && <> — da più di {GIORNI_ALLARME} giorni non gira: controlla Vercel → Settings → Cron Jobs.</>}
+            {!cronOk && <> — da più di {GIORNI_ALLARME} giorni non gira: controlla Netlify → Logs → Functions.</>}
           </p>
         ) : (
           <p className="text-sm">

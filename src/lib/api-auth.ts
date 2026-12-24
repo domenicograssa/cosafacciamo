@@ -1,5 +1,4 @@
 import { timingSafeEqual } from 'crypto'
-import type { NextRequest } from 'next/server'
 
 // ─── Autenticazione degli endpoint di servizio ───────────────────────────────
 //
@@ -20,9 +19,8 @@ import type { NextRequest } from 'next/server'
 // Referer, a differenza della query string. Per retrocompatibilità resta
 // accettato anche ?secret=<...>, da considerarsi deprecato.
 //
-// Finché CRON_SECRET non è configurata su Vercel si continua ad accettare
-// ADMIN_EMAIL, così il deploy non rompe le automazioni esistenti. Una volta
-// impostata la variabile, il fallback smette di applicarsi.
+// Senza CRON_SECRET ogni richiesta è rifiutata. Fino al 24/12/2026 si ripiegava su
+// ADMIN_EMAIL, che non è un segreto: ripiego tolto.
 
 /** Confronto a tempo costante: evita di rivelare il segreto un byte alla volta. */
 function confrontoSicuro(a: string, b: string): boolean {
@@ -36,12 +34,10 @@ function confrontoSicuro(a: string, b: string): boolean {
  * Verifica che la richiesta porti un segreto valido.
  * @returns true se autorizzata.
  */
-export function richiestaAutorizzata(req: NextRequest): boolean {
+export function richiestaAutorizzata(req: Request): boolean {
   const cronSecret = process.env.CRON_SECRET?.trim()
-  const adminEmail = process.env.ADMIN_EMAIL?.trim()
 
-  // Segreto atteso: CRON_SECRET se presente, altrimenti il vecchio ADMIN_EMAIL.
-  const atteso = cronSecret || adminEmail
+  const atteso = cronSecret
   if (!atteso) return false
 
   // 1) Authorization: Bearer <segreto> — modalità consigliata

@@ -92,9 +92,14 @@ Vercel li rifiuta nelle intestazioni HTTP (successo il 29/9/2026 con `CRON_SECRE
 - **Passaggio a Netlify** (24/12/2026): dominio principale `www.moesco.it`, `moesco.it` fa
   redirect. DNS su Aruba: record A `@` → `75.2.60.5` (prima Vercel, `76.76.21.21`). Mai
   cambiare i nameserver né attivare Netlify DNS: c'è la posta `info@moesco.it`.
-  **Ancora da fare**: verificare le variabili d'ambiente su Netlify (pannello, email,
-  traduzioni) e adattare la ricerca automatica (i `crons` di `vercel.json` lì non girano).
+  Le variabili d'ambiente stanno in Netlify → Project configuration → Environment variables
+  (stessi nomi elencati sopra); dopo averle cambiate serve un nuovo deploy. Il 24/12/2026
+  c'erano solo le tre di Supabase. Senza `ADMIN_EMAIL` il pannello è chiuso a tutti, senza
+  `CRON_SECRET` gli endpoint di servizio rifiutano tutto: è voluto, non tornare ai vecchi
+  ripieghi (prima, senza `ADMIN_EMAIL`, entrava nel pannello chiunque avesse un account).
   Anche Netlify gratuito ha un limite mensile, oltre il quale il sito va in pausa.
+  Il progetto Vercel si riattiva il 23/1/2027 con i suoi vecchi cron: va scollegato o
+  cancellato prima, altrimenti le ricerche partono due volte.
 - Vercel Hobby: **ottimizzazione immagini disattivata** (`images.unoptimized: true` in
   `next.config.ts`, 8/12/2026): aveva esaurito le 100.000 «cache writes» e il 75% delle
   5.000 «transformations» gratuite. Non riattivarla senza controllare Usage su Vercel.
@@ -181,16 +186,17 @@ Vercel li rifiuta nelle intestazioni HTTP (successo il 29/9/2026 con `CRON_SECRE
 - `POST /api/approva-eventi` — cambia stato a eventi elencati per id.
 - `POST /api/proponi-attivita` — come proponi-eventi ma per `attivita` (stato `bozza`).
 - `GET /api/revalidate?path=…` — invalida la cache ISR (`path` ripetibile; in POST risponde 405).
-- `GET /api/cron/ricerca-eventi` — ricerca automatica eventi (sotto).
+- `POST /.netlify/functions/ricerca-eventi-background` — ricerca automatica eventi (sotto).
 
 ## Ricerca automatica eventi (dal 30/9/2026)
 
 Sostituisce il vecchio task pianificato di Cowork. File:
-`src/app/api/cron/ricerca-eventi/route.ts`, `src/lib/ricerca-eventi/{rotazione,gemini,claude}.ts`,
-`vercel.json` (crons).
+`netlify/functions/ricerca-eventi-{cron,background}.mts`, `src/lib/ricerca-eventi/esegui.ts`
+(la logica) e `{rotazione,gemini,claude}.ts` nella stessa cartella.
 
-- **Quando**: `vercel.json` la lancia lun/mer/ven, 6 slot orari (04–09 UTC), un comune
-  per chiamata (limite 300 s per funzione). Rotazione di 26 comuni in 5 gruppi:
+- **Quando**: `ricerca-eventi-cron` (funzione pianificata, max 30 s) lun/mer/ven, 6 slot orari
+  (04–09 UTC), avvia `ricerca-eventi-background` (max 15 minuti), un comune per chiamata.
+  Il codice usato da queste funzioni non può importare `next/*`. Rotazione di 26 comuni in 5 gruppi:
   `indice_gruppo = ((settimana_ISO − 1) × 3 + run) % 5`, con run lun=0, mer=1, ven=2.
 - **Motore**: Gemini con ricerca Google tramite la **Interactions API**
   (`POST /v1beta/interactions`, `tools: [{type:'google_search'}]`, `response_format`
@@ -207,15 +213,16 @@ Sostituisce il vecchio task pianificato di Cowork. File:
   e interno al lotto, e fonte verificata: o URL citato dal motore, oppure la pagina
   aperta dal server deve esistere, menzionare il 2026 e contenere ≥ 60% delle parole del titolo.
 - **Prova senza inserire nulla**:
-  `https://www.moesco.it/api/cron/ricerca-eventi?comune=<slug>&prova=1` con il segreto
-  (header, oppure `&secret=` solo per prove manuali dal browser). Parametri utili:
-  `gruppo=`, `slot=`, `motore=`, `modello=`. La risposta contiene `proposti`, `scartati`
-  con motivo e `diagnostica`.
+  POST a `https://www.moesco.it/.netlify/functions/ricerca-eventi-background?comune=<slug>&prova=1`
+  con `Authorization: Bearer <CRON_SECRET>`. Risponde subito 202: l'esito si legge su
+  `/admin/registro-ricerche`. La route `/api/cron/ricerca-eventi` serve solo in locale. Parametri utili:
+  `gruppo=`, `slot=`, `motore=`, `modello=`. Il registro contiene `proposti` e `scartati`
+  con motivo.
 - I risultati si approvano a mano su `/admin/da-approvare` (dal 4/10/2026): una scheda per
   evento con fonte, avvisi di doppione/evento passato e bottoni Approva/Rifiuta.
 - **Registro ricerche** (dal 1/11/2026): ogni chiamata alla route lascia una riga in
   `ricerche_eventi_log` (tabella creata da `registro-ricerche.sql`, solo service role),
-  visibile su `/admin/registro-ricerche` con origine `cron` (user-agent `vercel-cron`) o
+  visibile su `/admin/registro-ricerche` con origine `cron` (intestazione `x-moesco-origine`) o
   `manuale`. È l'unico modo per sapere se il cron gira: i log di Vercel durano un'ora.
   Se la scrittura fallisce la ricerca prosegue comunque (`src/lib/ricerca-eventi/registro.ts`).
 - **Locandina, quando esiste** (dal 2/12/2026, `src/lib/ricerca-eventi/locandina.ts`): per ogni
