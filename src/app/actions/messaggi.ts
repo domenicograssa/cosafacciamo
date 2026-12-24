@@ -114,7 +114,7 @@ export async function aggiornaStatoMessaggio(
     const { data: { user } } = await sbAuth.auth.getUser()
     const adminEmail = process.env.ADMIN_EMAIL
     if (!user) return { ok: false, errore: 'Non autorizzato: effettua il login.' }
-    if (adminEmail && user.email !== adminEmail) return { ok: false, errore: 'Non autorizzato.' }
+    if (!adminEmail || user.email !== adminEmail) return { ok: false, errore: 'Non autorizzato.' }
 
     const sb = await createAdminClient()
     const { error } = await sb

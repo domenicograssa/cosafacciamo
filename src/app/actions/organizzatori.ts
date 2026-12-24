@@ -9,7 +9,7 @@ async function richiedeAdmin() {
   const { data: { user } } = await sb.auth.getUser()
   const adminEmail = process.env.ADMIN_EMAIL
   if (!user) throw new Error('Non autorizzato: effettua il login.')
-  if (adminEmail && user.email !== adminEmail) throw new Error('Non autorizzato: accesso riservato all\'admin.')
+  if (!adminEmail || user.email !== adminEmail) throw new Error('Non autorizzato: accesso riservato all\'admin.')
   return user
 }
 

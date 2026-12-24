@@ -26,7 +26,10 @@ function buildSupabase(request: NextRequest, response: NextResponse) {
 
 function isAdmin(email: string | undefined): boolean {
   const adminEmail = process.env.ADMIN_EMAIL
-  if (!adminEmail) return true // fallback: se non configurato, qualsiasi utente loggato
+  // Senza ADMIN_EMAIL nessuno è admin: il pannello resta chiuso. Fino al 24/12/2026
+  // valeva il contrario e su Netlify, dove la variabile mancava, entrava chiunque
+  // avesse un account.
+  if (!adminEmail) return false
   return email === adminEmail
 }
 
