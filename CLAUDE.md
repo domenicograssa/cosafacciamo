@@ -90,6 +90,11 @@ Vercel li rifiuta nelle intestazioni HTTP (successo il 29/9/2026 con `CRON_SECRE
   Non riabbassare questi tempi: le modifiche dal pannello aggiornano le pagine da sole; dopo
   modifiche dirette su Supabase va chiamato `/api/revalidate?path=…`, altrimenti la scheda
   resta vecchia fino a 24 ore.
+- **Passaggio a Netlify** (deciso da Domenico il 24/12/2026, in corso): il sito Netlify
+  `shiny-parfait-4e68fd` NON è più un residuo, non scollegarlo. Dominio registrato su Aruba:
+  si cambiano solo i record del sito, mai i nameserver (c'è la posta `info@moesco.it`).
+  Da fare: variabili d'ambiente su Netlify e ricerca automatica (i `crons` di `vercel.json`
+  lì non girano). Finché non è scritto qui che è concluso, verifica dove punta il dominio.
 - Vercel Hobby: **ottimizzazione immagini disattivata** (`images.unoptimized: true` in
   `next.config.ts`, 8/12/2026): aveva esaurito le 100.000 «cache writes» e il 75% delle
   5.000 «transformations» gratuite. Non riattivarla senza controllare Usage su Vercel.
