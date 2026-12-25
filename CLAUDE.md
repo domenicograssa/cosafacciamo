@@ -196,7 +196,8 @@ Sostituisce il vecchio task pianificato di Cowork. File:
 
 - **Quando**: `ricerca-eventi-cron` (funzione pianificata, max 30 s) lun/mer/ven, 6 slot orari
   (04–09 UTC), avvia `ricerca-eventi-background` (max 15 minuti), un comune per chiamata.
-  Il codice usato da queste funzioni non può importare `next/*`. Rotazione di 26 comuni in 5 gruppi:
+  Il codice usato da queste funzioni non può importare `next/*`. Il `matcher` di
+  `src/middleware.ts` deve escludere `/.netlify/`, altrimenti le funzioni danno 404 (25/12/2026). Rotazione di 26 comuni in 5 gruppi:
   `indice_gruppo = ((settimana_ISO − 1) × 3 + run) % 5`, con run lun=0, mer=1, ven=2.
 - **Motore**: Gemini con ricerca Google tramite la **Interactions API**
   (`POST /v1beta/interactions`, `tools: [{type:'google_search'}]`, `response_format`

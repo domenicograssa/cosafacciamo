@@ -179,6 +179,8 @@ export const config = {
     // serve la lingua e ogni passaggio consuma CPU sul piano gratuito di Vercel.
     // Elenco allineato a ESTENSIONI_STATICHE. Admin e dashboard restano esclusi
     // dall'eccezione: lì il middleware controlla l'accesso.
-    '/((?!_next/static|_next/image|favicon\\.ico|(?!admin|dashboard|accedi).*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|css|js|map|txt|xml|json|webmanifest|woff|woff2|ttf|html|pdf|mp4|webm|mp3)$).*)',
+    // /.netlify/ sono le funzioni di Netlify (ricerca eventi): se il middleware le
+    // riscrive in /it/.netlify/… rispondono 404 (successo il 25/12/2026).
+    '/((?!\\.netlify/|_next/static|_next/image|favicon\\.ico|(?!admin|dashboard|accedi).*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|css|js|map|txt|xml|json|webmanifest|woff|woff2|ttf|html|pdf|mp4|webm|mp3)$).*)',
   ],
 }
