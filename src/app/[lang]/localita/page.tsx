@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import Image from 'next/image'
 import { getComuni } from '@/lib/queries/geo'
 import { COMUNE_IMMAGINI } from '@/data/comuni-immagini'

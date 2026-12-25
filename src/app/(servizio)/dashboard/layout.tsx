@@ -1,5 +1,5 @@
 import { redirect } from 'next/navigation'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { createClient } from '@/lib/supabase/server'
 import LogoMoesco from '@/components/layout/LogoMoesco'
 import DashboardLogout from '@/components/dashboard/DashboardLogout'

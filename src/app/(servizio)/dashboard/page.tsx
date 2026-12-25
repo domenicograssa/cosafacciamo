@@ -1,6 +1,6 @@
 export const dynamic = 'force-dynamic'
 import { createClient } from '@/lib/supabase/server'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 
 export default async function DashboardHome() {
   const sb = await createClient()

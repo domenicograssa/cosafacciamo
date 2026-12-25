@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import LogoMoesco from './LogoMoesco'
 import { GhirlandaNatale } from './NataleDecorazioni'
 import { useLang } from '@/lib/i18n/LanguageContext'

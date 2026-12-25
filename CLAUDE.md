@@ -97,7 +97,12 @@ Vercel li rifiuta nelle intestazioni HTTP (successo il 29/9/2026 con `CRON_SECRE
   c'erano solo le tre di Supabase. Senza `ADMIN_EMAIL` il pannello è chiuso a tutti, senza
   `CRON_SECRET` gli endpoint di servizio rifiutano tutto: è voluto, non tornare ai vecchi
   ripieghi (prima, senza `ADMIN_EMAIL`, entrava nel pannello chiunque avesse un account).
-  Anche Netlify gratuito ha un limite mensile, oltre il quale il sito va in pausa.
+  **Crediti Netlify** (piano gratuito: 300 al mese, ciclo dal 7 al 6; a zero il sito va in
+  pausa): ogni pubblicazione su `main` ne costa 15, il traffico 20 per GB. Il 25/12/2026 ne
+  erano già usati 236, di cui 195 per 13 pubblicazioni. Quindi: un solo push su `main` per
+  gruppo di modifiche, provando prima sul ramo. Per ridurre il traffico i link usano
+  `@/components/ui/Link` (senza precaricamento) e **mai** `next/link` direttamente; le
+  immagini in `public/` vanno ridotte prima di aggiungerle (max 1200×1600, qualità 76).
   Il progetto Vercel si riattiva il 23/1/2027 con i suoi vecchi cron: va scollegato o
   cancellato prima, altrimenti le ricerche partono due volte.
 - Vercel Hobby: **ottimizzazione immagini disattivata** (`images.unoptimized: true` in

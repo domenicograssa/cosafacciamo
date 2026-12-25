@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { formatData, formatOra, normalizzaTesto } from '@/lib/utils'
 
 const BADGE: Record<string, string> = {

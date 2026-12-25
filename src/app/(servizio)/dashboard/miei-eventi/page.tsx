@@ -1,6 +1,6 @@
 export const dynamic = 'force-dynamic'
 import { createClient } from '@/lib/supabase/server'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { formatData, formatOra } from '@/lib/utils'
 import EliminaEventoBtn from '@/components/dashboard/EliminaEventoBtn'
 

@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { createClient } from '@supabase/supabase-js'
 import { getGeoNodoBySlug, getComuni } from '@/lib/queries/geo'
 import { getEventiApprovati } from '@/lib/queries/eventi'

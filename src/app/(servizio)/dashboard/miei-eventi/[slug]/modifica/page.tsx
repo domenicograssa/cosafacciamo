@@ -1,5 +1,5 @@
 import { notFound, redirect } from 'next/navigation'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { createClient, createAdminClient } from '@/lib/supabase/server'
 import FormModificaEventoDashboard from '@/components/dashboard/FormModificaEventoDashboard'
 

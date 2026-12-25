@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { Evento } from '@/types'
 import { formatData, formatOra, formatPrezzo, eMultiGiorno, eInCorso, formatIntervalloData, sfondoConTestoBianco } from '@/lib/utils'
 import ImmagineEvento from '@/components/ui/ImmagineEvento'

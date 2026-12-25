@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { createAdminClient } from '@/lib/supabase/server'
 import { AzioniAttivita } from '@/components/admin/AzioniRevisione'
 

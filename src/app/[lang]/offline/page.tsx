@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { langDaParams } from '@/lib/i18n/getLang'
 
 // Pagina mostrata dal service worker quando l'utente apre l'app senza rete e

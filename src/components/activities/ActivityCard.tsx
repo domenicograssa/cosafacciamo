@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import Image from 'next/image'
 import type { Attivita } from '@/types'
 import { useLang } from '@/lib/i18n/LanguageContext'

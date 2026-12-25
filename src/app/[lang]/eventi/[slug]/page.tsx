@@ -1,5 +1,5 @@
 import { notFound, permanentRedirect } from 'next/navigation'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { createClient } from '@supabase/supabase-js'
 import { getEventoBySlug, getEventiCorrelati, getSlugAttualeDaSlugStorico } from '@/lib/queries/eventi'
 import EventCard from '@/components/events/EventCard'

@@ -1,5 +1,5 @@
 export const dynamic = 'force-dynamic'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { createAdminClient } from '@/lib/supabase/server'
 import { getComuni } from '@/lib/queries/geo'
 import { getCategorie } from '@/lib/queries/categorie'

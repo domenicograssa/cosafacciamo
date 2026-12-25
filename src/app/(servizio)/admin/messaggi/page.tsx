@@ -1,5 +1,5 @@
 export const dynamic = 'force-dynamic'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { createAdminClient } from '@/lib/supabase/server'
 import { formatData, formatOra } from '@/lib/utils'
 import { AzioniMessaggio } from '@/components/admin/AzioniMessaggio'

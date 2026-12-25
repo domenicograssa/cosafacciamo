@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { langDaParams } from '@/lib/i18n/getLang'
 import { localizzaPath } from '@/lib/i18n/lang-header'
 

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { useLang } from '@/lib/i18n/LanguageContext'
 
 const STORAGE_KEY = 'moesco_cookie_consent'

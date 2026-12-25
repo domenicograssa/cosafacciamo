@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import type { Categoria, GeoNodo } from '@/types'
 import ComuneCombobox from '@/components/ui/ComuneCombobox'
 import { icona } from '@/components/ui/CategoryChip'

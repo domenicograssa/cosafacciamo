@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { Categoria } from '@/types'
 import { nomeCategoria } from '@/lib/i18n/strings'
 import type { Lang } from '@/lib/i18n/strings'

@@ -2,7 +2,7 @@
 
 import { useState, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import { createClient } from '@/lib/supabase/client'
 import LogoMoesco from '@/components/layout/LogoMoesco'
 

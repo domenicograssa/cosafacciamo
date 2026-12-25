@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/Link'
 import ActivityCard from '@/components/activities/ActivityCard'
 import ImmagineEvento from '@/components/ui/ImmagineEvento'
 import ShareButtons from '@/components/events/ShareButtons'
