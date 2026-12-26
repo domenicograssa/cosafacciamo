@@ -1,5 +1,6 @@
 import { revalidatePath } from '@/lib/cache'
 import { createAdminClient } from '@/lib/supabase/server'
+import { traduciEvento } from '@/lib/traduzione'
 
 // ─── Nucleo condiviso di "cambia stato di un evento" ─────────────────────────
 //
@@ -63,10 +64,26 @@ export async function aggiornaStatoEventoCore(
       .from('eventi')
       .update(update)
       .eq('id', eventoId)
-      .select('organizzatore_id, titolo, slug, geo_nodi(slug)')
+      .select('organizzatore_id, titolo, slug, descrizione, descrizione_breve, luogo_nome, titolo_en, geo_nodi(slug)')
       .single()
 
     if (error) return { ok: false, errore: error.message }
+
+    // Traduzione inglese alla pubblicazione, solo se manca. L'approvazione è già
+    // salvata: se DeepL non risponde l'evento resta pubblicato in italiano e si
+    // recupera con «Traduci eventi mancanti» in /admin/eventi.
+    if (nuovoStato === 'approvato' && evento && !evento.titolo_en) {
+      const traduzione = await traduciEvento({
+        titolo: evento.titolo,
+        descrizione: evento.descrizione,
+        descrizioneBreve: evento.descrizione_breve,
+        luogoNome: evento.luogo_nome,
+      })
+      if (traduzione) {
+        const { error: erroreTraduzione } = await sb.from('eventi').update(traduzione).eq('id', eventoId)
+        if (erroreTraduzione) console.error('[traduzione] Salvataggio non riuscito:', erroreTraduzione.message)
+      }
+    }
 
     // Approva anche l'organizzatore se era in attesa
     if (nuovoStato === 'approvato' && evento?.organizzatore_id) {

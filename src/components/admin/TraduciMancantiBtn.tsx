@@ -3,9 +3,9 @@
 import { useState, useTransition } from 'react'
 import { traduciEventiMancanti } from '@/app/actions/eventi'
 
-// Bottone per l'admin: traduce in blocco (via Claude API) tutti gli eventi
-// approvati che non hanno ancora titolo_en/descrizione_en, così la versione
-// inglese del sito smette di mostrare il fallback in italiano.
+// Bottone per l'admin: traduce con DeepL gli eventi approvati e non ancora
+// conclusi che non hanno la versione inglese, un piccolo gruppo per volta. Si
+// ferma quando un gruppo intero fallisce (es. caratteri mensili esauriti).
 export default function TraduciMancantiBtn() {
   const [pending, startTransition] = useTransition()
   const [esito, setEsito] = useState<string | null>(null)
@@ -19,14 +19,21 @@ export default function TraduciMancantiBtn() {
           setEsito(null)
           startTransition(async () => {
             try {
-              const r = await traduciEventiMancanti()
-              if (r.totale === 0) {
-                setEsito('Nessun evento da tradurre: sono già tutti a posto.')
-              } else {
-                setEsito(
-                  `Tradotti ${r.tradotti}/${r.totale}.` +
-                  (r.falliti.length > 0 ? ` Falliti: ${r.falliti.join(', ')}` : '')
-                )
+              let tradotti = 0
+              for (;;) {
+                const r = await traduciEventiMancanti()
+                tradotti += r.tradotti
+                if (r.rimanenti === 0) {
+                  setEsito(tradotti === 0
+                    ? 'Nessun evento da tradurre: sono già tutti a posto.'
+                    : `Fatto: ${tradotti} eventi tradotti.`)
+                  return
+                }
+                if (r.tradotti === 0) {
+                  setEsito(`Tradotti ${tradotti}, ne restano ${r.rimanenti}. Non riusciti: ${r.falliti.join(', ')}`)
+                  return
+                }
+                setEsito(`Tradotti ${tradotti}, ne restano ${r.rimanenti}…`)
               }
             } catch (e) {
               setEsito(e instanceof Error ? e.message : 'Errore imprevisto')

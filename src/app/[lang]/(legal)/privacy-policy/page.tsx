@@ -9,7 +9,7 @@ export default function PrivacyPolicy() {
   return (
     <article className="prose prose-gray max-w-none">
       <h1>Privacy Policy</h1>
-      <p className="text-sm text-gray-500">Versione 1.5 — in vigore dal 2 novembre 2026</p>
+      <p className="text-sm text-gray-500">Versione 1.6 — in vigore dal 26 dicembre 2026</p>
 
       <h2>1. Titolare del trattamento</h2>
       <p>
@@ -129,7 +129,7 @@ export default function PrivacyPolicy() {
       <p>
         Il trattamento dei dati personali è effettuato mediante strumenti informatici e telematici,
         con modalità organizzative e con logiche strettamente correlate alle finalità indicate.
-        I dati sono conservati su server gestiti da Supabase (database) e Vercel (hosting),
+        I dati sono conservati su server gestiti da Supabase (database) e Netlify (hosting),
         soggetti a idonee misure di sicurezza contrattuali.
       </p>
 
@@ -163,7 +163,7 @@ export default function PrivacyPolicy() {
             <td>Dati di registrazione degli organizzatori, contenuti pubblicati, immagini</td>
           </tr>
           <tr>
-            <td>Vercel Inc.</td>
+            <td>Netlify, Inc.</td>
             <td>Hosting del portale</td>
             <td>Dati di navigazione, log tecnici</td>
           </tr>
@@ -197,7 +197,7 @@ export default function PrivacyPolicy() {
 
       <h2>7. Trasferimento dei dati extra-UE</h2>
       <p>
-        Alcuni fornitori del portale (Vercel, Resend, Google) possono trasferire dati al di fuori dello
+        Alcuni fornitori del portale (Netlify, Resend, Google) possono trasferire dati al di fuori dello
         Spazio Economico Europeo, in particolare negli Stati Uniti. Tali trasferimenti avvengono nel
         rispetto delle garanzie previste dal Capo V del GDPR: clausole contrattuali standard approvate
         dalla Commissione europea e, per i fornitori aderenti, il quadro

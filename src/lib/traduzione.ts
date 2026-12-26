@@ -1,16 +1,19 @@
 // Traduzione automatica IT -> EN dei testi di un evento, tramite l'API DeepL
 // (piano Free: 500.000 caratteri/mese, nessuna carta di credito richiesta).
-// Usata al momento della pubblicazione di un evento (vedi approvaEvento in
-// src/app/actions/eventi.ts) così che la versione inglese del sito (/en/...)
+// Usata al momento della pubblicazione di un evento (vedi
+// aggiornaStatoEventoCore in src/lib/eventi-stato.ts) così che la versione inglese del sito (/en/...)
 // non mostri più il testo italiano di fallback.
 //
-// Richiede la variabile d'ambiente DEEPL_API_KEY (da impostare su Vercel e in
+// Richiede la variabile d'ambiente DEEPL_API_KEY (da impostare su Netlify e in
 // .env.local per lo sviluppo locale). Se assente, la traduzione viene saltata
 // senza bloccare la pubblicazione dell'evento.
 //
 // Nota: le chiavi del piano Free di DeepL terminano con ":fx" e vanno inviate
 // a api-free.deepl.com (non api.deepl.com, riservato al piano Pro) — la scelta
 // dell'endpoint è automatica in base al suffisso della chiave.
+
+// Oltre questo tempo si rinuncia: l'approvazione non deve restare appesa a DeepL.
+const ATTESA_MASSIMA_MS = 8000
 
 interface TestiEvento {
   titolo: string
@@ -34,14 +37,14 @@ interface CampoDaTradurre {
 }
 
 export async function traduciEvento(testi: TestiEvento): Promise<TestiEventoEN | null> {
-  const apiKey = process.env.DEEPL_API_KEY
+  const apiKey = process.env.DEEPL_API_KEY?.trim()
   if (!apiKey) {
     console.warn('[traduzione] DEEPL_API_KEY non impostata: traduzione EN saltata')
     return null
   }
   if (!testi.titolo?.trim()) return null
 
-  const endpoint = apiKey.trim().endsWith(':fx')
+  const endpoint = apiKey.endsWith(':fx')
     ? 'https://api-free.deepl.com/v2/translate'
     : 'https://api.deepl.com/v2/translate'
 
@@ -70,6 +73,7 @@ export async function traduciEvento(testi: TestiEvento): Promise<TestiEventoEN |
         source_lang: 'IT',
         target_lang: 'EN-US',
       }),
+      signal: AbortSignal.timeout(ATTESA_MASSIMA_MS),
     })
 
     if (!res.ok) {

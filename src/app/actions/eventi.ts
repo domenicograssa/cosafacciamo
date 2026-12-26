@@ -178,47 +178,6 @@ async function richiedeAdmin() {
   return user
 }
 
-export async function approvaEvento(eventoId: string) {
-  await richiedeAdmin()
-  const sb = await createAdminClient()
-
-  const aggiornamento: Record<string, unknown> = {
-    stato: 'approvato',
-    pubblicato_il: new Date().toISOString(),
-    revisionato_il: new Date().toISOString(),
-  }
-
-  // Traduzione automatica IT -> EN alla pubblicazione (solo se non è già
-  // presente, per non richiamare l'API ad ogni riapprovazione).
-  const { data: evento } = await sb
-    .from('eventi')
-    .select('titolo, descrizione, descrizione_breve, luogo_nome, titolo_en')
-    .eq('id', eventoId)
-    .single()
-
-  if (evento && !evento.titolo_en) {
-    const traduzione = await traduciEvento({
-      titolo: evento.titolo,
-      descrizione: evento.descrizione,
-      descrizioneBreve: evento.descrizione_breve,
-      luogoNome: evento.luogo_nome,
-    })
-    if (traduzione) Object.assign(aggiornamento, traduzione)
-  }
-
-  const { error } = await sb
-    .from('eventi')
-    .update(aggiornamento)
-    .eq('id', eventoId)
-
-  if (error) throw new Error(`Errore approvazione: ${error.message}`)
-
-  revalidatePath('/admin/eventi')
-  revalidatePath('/admin')
-  revalidatePath('/eventi')
-  revalidatePath('/')
-}
-
 export async function rifiutaEvento(eventoId: string, nota: string) {
   await richiedeAdmin()
   if (!nota.trim()) throw new Error('La nota è obbligatoria per il rifiuto.')
@@ -317,55 +276,58 @@ export async function pubblicaEventoDaForm(formData: {
   return evento.id
 }
 
-// Traduce in blocco tutti gli eventi approvati che non hanno ancora una
-// versione inglese (titolo_en vuoto) — utile come backfill una tantum dopo
-// l'introduzione della traduzione automatica, o per recuperare eventuali
-// traduzioni saltate per errore API. Ritorna un riepilogo dei risultati.
+// Traduce un gruppo di eventi approvati ancora senza versione inglese (titolo_en
+// vuoto). Solo quelli non ancora conclusi: tradurre anche l'archivio supererebbe
+// i 500.000 caratteri mensili gratuiti di DeepL. Un gruppo piccolo per chiamata,
+// per stare nei tempi massimi del server: il bottone la richiama finché
+// "rimanenti" arriva a zero.
+const EVENTI_PER_GRUPPO = 5
+
 export async function traduciEventiMancanti(): Promise<{
-  totale: number
   tradotti: number
   falliti: string[]
+  rimanenti: number
 }> {
   await richiedeAdmin()
   const sb = await createAdminClient()
 
-  const { data: eventi, error } = await sb
+  const oggi = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Rome' })
+  const { data: eventi, count, error } = await sb
     .from('eventi')
-    .select('id, titolo, descrizione, descrizione_breve, luogo_nome')
+    .select('id, slug, titolo, descrizione, descrizione_breve, luogo_nome', { count: 'exact' })
     .eq('stato', 'approvato')
     .is('titolo_en', null)
+    .or(`data_inizio.gte.${oggi}T00:00:00,data_fine.gte.${oggi}T00:00:00`)
+    .order('data_inizio', { ascending: true })
+    .limit(EVENTI_PER_GRUPPO)
 
   if (error) throw new Error(`Errore recupero eventi: ${error.message}`)
-  if (!eventi || eventi.length === 0) return { totale: 0, tradotti: 0, falliti: [] }
+  if (!eventi || eventi.length === 0) return { tradotti: 0, falliti: [], rimanenti: 0 }
 
-  let tradotti = 0
-  const falliti: string[] = []
-
-  for (const evento of eventi) {
+  const esiti = await Promise.all(eventi.map(async evento => {
     const traduzione = await traduciEvento({
       titolo: evento.titolo,
       descrizione: evento.descrizione,
       descrizioneBreve: evento.descrizione_breve,
       luogoNome: evento.luogo_nome,
     })
+    if (!traduzione) return false
+    const { error: erroreUpdate } = await sb.from('eventi').update(traduzione).eq('id', evento.id)
+    if (erroreUpdate) return false
+    revalidatePath(`/eventi/${evento.slug}`)
+    return true
+  }))
 
-    if (!traduzione) {
-      falliti.push(evento.titolo)
-      continue
-    }
-
-    const { error: erroreUpdate } = await sb
-      .from('eventi')
-      .update(traduzione)
-      .eq('id', evento.id)
-
-    if (erroreUpdate) falliti.push(evento.titolo)
-    else tradotti++
+  const tradotti = esiti.filter(Boolean).length
+  if (tradotti > 0) {
+    revalidatePath('/admin/eventi')
+    revalidatePath('/eventi')
+    revalidatePath('/')
   }
 
-  revalidatePath('/admin/eventi')
-  revalidatePath('/eventi')
-  revalidatePath('/')
-
-  return { totale: eventi.length, tradotti, falliti }
+  return {
+    tradotti,
+    falliti: eventi.filter((_, i) => !esiti[i]).map(e => e.titolo),
+    rimanenti: (count ?? eventi.length) - tradotti,
+  }
 }
