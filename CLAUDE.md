@@ -291,6 +291,11 @@ Sostituisce il vecchio task pianificato di Cowork. File:
   CSS in fondo a `globals.css`). La data la controlla il browser, non il server (le pagine
   sono statiche). Per spegnerla prima o cambiare periodo: modifica `SCRIPT_NATALE`.
 
+- **Capodanno in piazza** (dal 26/12/2026): sezione temporanea della homepage, sopra «Natale».
+  Compare dal 20 dicembre alle 6 del 1° gennaio e mostra da sola gli eventi approvati che
+  iniziano la notte del 31 e hanno «Capodanno» o «San Silvestro» nel titolo o nella
+  descrizione breve (`getEventiCapodanno`, `src/components/home/CapodannoInPiazza.tsx`).
+
 - Nei form admin (`/admin/eventi/[slug]/modifica` ecc.) i campi sono React controllati:
   se li compili via browser automatizzato, simula digitazione vera, non impostare il valore.
 - Il cambio del titolo di un evento rigenera lo slug e salva il vecchio in `slug_precedenti`:

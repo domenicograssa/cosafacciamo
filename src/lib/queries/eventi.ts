@@ -481,3 +481,29 @@ export async function getEventiNatale(limit = 8, lang: Lang = 'it'): Promise<Eve
   if (error) { console.error('getEventiNatale:', error); return [] }
   return (data ?? []).map(r => mapEvento(flattenCategorie(r as Record<string, unknown>), lang))
 }
+
+// Feste della notte di San Silvestro per la sezione temporanea «Capodanno in piazza»
+// della homepage: approvate, che iniziano tra le 18 del 31 dicembre e le 6 del 1° gennaio
+// e parlano di Capodanno o San Silvestro. Fuori dal periodo 20 dicembre – 1° gennaio
+// (ore 6) restituisce un elenco vuoto e la sezione sparisce da sola, senza deploy.
+export async function getEventiCapodanno(lang: Lang = 'it'): Promise<Evento[]> {
+  const adesso = new Date()
+  const oggi = adesso.toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' })
+  const [anno, mese] = oggi.split('-').map(Number)
+  const annoVecchio = mese === 1 ? anno - 1 : anno
+  const fineNotte = new Date(`${annoVecchio + 1}-01-01T06:00:00+01:00`)
+  if (adesso < new Date(`${annoVecchio}-12-20T00:00:00+01:00`) || adesso >= fineNotte) return []
+
+  const { data, error } = await createClient()
+    .from('eventi')
+    .select(EVENTO_SELECT)
+    .eq('stato', 'approvato')
+    .gte('data_inizio', new Date(`${annoVecchio}-12-31T18:00:00+01:00`).toISOString())
+    .lt('data_inizio', fineNotte.toISOString())
+    .or(['capodanno', 'silvestro'].flatMap(p => [`titolo.ilike.*${p}*`, `descrizione_breve.ilike.*${p}*`]).join(','))
+    .order('data_inizio', { ascending: true })
+    .limit(12)
+
+  if (error) { console.error('getEventiCapodanno:', error); return [] }
+  return (data ?? []).map(r => mapEvento(flattenCategorie(r as Record<string, unknown>), lang))
+}

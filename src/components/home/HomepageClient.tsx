@@ -7,6 +7,7 @@ import SearchBar from '@/components/ui/SearchBar'
 import CategoryChip from '@/components/ui/CategoryChip'
 import EventCard from '@/components/events/EventCard'
 import ArticoloEvidenza from '@/components/home/ArticoloEvidenza'
+import CapodannoInPiazza from '@/components/home/CapodannoInPiazza'
 import { NevicataNatale } from '@/components/layout/NataleDecorazioni'
 import { useLang } from '@/lib/i18n/LanguageContext'
 import type { Evento, Categoria, GeoNodo } from '@/types'
@@ -49,6 +50,8 @@ interface Props {
   articoliInEvidenza: Evento[]
   /** Eventi delle feste: la sezione compare solo nella Christmas edition. */
   eventiNatale?: Evento[]
+  /** Feste del 31 dicembre: sezione temporanea, vuota fuori periodo. */
+  eventiCapodanno?: Evento[]
   /** Eventi visibili nei prossimi 7 giorni, per il titolo «Questa settimana: N eventi». */
   eventiSettimana?: number
 }
@@ -59,7 +62,7 @@ const SOGLIA_NUMERO_EVENTI = 10
 // Località mostrate nella copertina (le altre in /localita).
 const LOCALITA_IN_EVIDENZA = ['trapani', 'marsala', 'erice', 'mazara-del-vallo', 'castellammare-del-golfo', 'palermo']
 
-export default function HomepageClient({ eventiOggi, categorie, comuni, articoliInEvidenza, eventiNatale = [], eventiSettimana = 0 }: Props) {
+export default function HomepageClient({ eventiOggi, categorie, comuni, articoliInEvidenza, eventiNatale = [], eventiCapodanno = [], eventiSettimana = 0 }: Props) {
   const { t, lang, href } = useLang()
   const [slideIdx, setSlideIdx] = useState(0)
 
@@ -183,6 +186,9 @@ export default function HomepageClient({ eventiOggi, categorie, comuni, articoli
           </div>
         </div>
       </section>
+
+      {/* ─── CAPODANNO IN PIAZZA (temporanea, 20 dicembre – 1° gennaio) ─── */}
+      <CapodannoInPiazza eventi={eventiCapodanno} />
 
       {/* ─── NATALE (solo Christmas edition) ──────────────────────────── */}
       {eventiNatale.length > 0 && (
