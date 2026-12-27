@@ -1,2 +1,7 @@
+[build]
+  # Salta la pubblicazione (15 crediti) quando cambiano solo file .md.
+  # Uscita 0 = salta, qualsiasi altra = pubblica. Vedi lo script per i casi limite.
+  ignore = "bash ./scripts/netlify-ignore.sh"
+
 [[plugins]]
   package = "@netlify/plugin-nextjs"

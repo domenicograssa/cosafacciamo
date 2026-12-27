@@ -100,12 +100,15 @@ Vercel li rifiuta nelle intestazioni HTTP (successo il 29/9/2026 con `CRON_SECRE
   `CRON_SECRET` gli endpoint di servizio rifiutano tutto: è voluto, non tornare ai vecchi
   ripieghi (prima, senza `ADMIN_EMAIL`, entrava nel pannello chiunque avesse un account).
   **Crediti Netlify** (dal 26/12/2026 piano **Personal** a pagamento: 1.000 crediti al mese
-  invece dei 300 del piano gratuito; ciclo dal 7 al 6; a zero il sito va in pausa;
+  invece dei 300 del piano gratuito; periodo dal 26 al 25; a zero il sito va in pausa;
   saldo su app.netlify.com → team domenicograssa → Billing / Usage, non leggibile dal connettore): ogni pubblicazione su `main` ne costa 15, il traffico 20 per GB. Il 25/12/2026 ne
   erano già usati 236, di cui 195 per 13 pubblicazioni. Quindi: un solo push su `main` per
   gruppo di modifiche, provando prima sul ramo. Per ridurre il traffico i link usano
   `@/components/ui/Link` (senza precaricamento) e **mai** `next/link` direttamente; le
   immagini in `public/` vanno ridotte prima di aggiungerle (max 1200×1600, qualità 76).
+  Un push che cambia solo file `.md` non pubblica (`scripts/netlify-ignore.sh`, 0 crediti).
+  Dopo aver cambiato una variabile d'ambiente usa «Clear cache and deploy site»: la
+  pubblicazione normale potrebbe essere saltata se l'ultimo commit è di soli `.md`.
   Il progetto Vercel si riattiva il 23/1/2027 con i suoi vecchi cron: va scollegato o
   cancellato prima, altrimenti le ricerche partono due volte.
 - Vercel Hobby: **ottimizzazione immagini disattivata** (`images.unoptimized: true` in
