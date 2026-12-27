@@ -40,12 +40,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }))
 
   // ── Schede evento approvate ───────────────────────────────────────────────
-  // Includiamo tutti gli eventi approvati (anche passati: la pagina esiste ancora)
-  const { data: eventi } = await sb
+  // Solo eventi in corso o futuri. Quelli passati restano online, ma fuori dalla
+  // sitemap: erano la gran parte degli indirizzi e Google lasciava «rilevate ma non
+  // indicizzate» 835 pagine su 905 (Search Console, 27/12/2026).
+  const oggi = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' })
+  const { data: eventi, error } = await sb
     .from('eventi')
     .select('slug, updated_at')
     .eq('stato', 'approvato')
-    .order('data_inizio', { ascending: false })
+    .or(`data_inizio.gte.${oggi}T00:00:00,data_fine.gte.${oggi}T00:00:00`)
+    .order('data_inizio', { ascending: true })
+
+  // Meglio tenere la sitemap precedente in cache che pubblicarne una senza eventi.
+  if (error) throw new Error(`sitemap: lettura eventi fallita (${error.message})`)
 
   const eventiUrls: MetadataRoute.Sitemap = (eventi ?? []).map(e => ({
     url: `${BASE_URL}/eventi/${e.slug}`,
