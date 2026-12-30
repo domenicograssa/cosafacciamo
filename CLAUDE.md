@@ -1,6 +1,11 @@
 # moesco — istruzioni per Claude Code
 
 Portale eventi e attività della provincia di Trapani (+ Palermo città): **www.moesco.it**.
+**Zona coperta: solo i 26 comuni della provincia di Trapani + la città di Palermo** (frazioni
+comprese, es. Mondello). Il 30/12/2026 Domenico ha confermato di tenere l'impronta trapanese:
+37 eventi di altri paesi della provincia di Palermo (Bagheria, Cefalù, Castelbuono, Termini
+Imerese, Terrasini, Petralie…), aggiunti in dicembre, sono stati messi `sospeso` (recuperabili,
+nota «Fuori zona»). Non inserire eventi fuori zona; la priorità di ricerche e locandine va al Trapanese.
 Proprietario: Domenico Grassa. Questo file raccoglie il contesto e le regole imparate
 sul campo fino al 30/9/2026 (prima il lavoro si faceva con Cowork). Tienilo aggiornato
 quando una decisione o una lezione nuova vale anche per le sessioni future.
@@ -100,7 +105,7 @@ Vercel li rifiuta nelle intestazioni HTTP (successo il 29/9/2026 con `CRON_SECRE
   `CRON_SECRET` gli endpoint di servizio rifiutano tutto: è voluto, non tornare ai vecchi
   ripieghi (prima, senza `ADMIN_EMAIL`, entrava nel pannello chiunque avesse un account).
   **Crediti Netlify** (dal 26/12/2026 piano **Personal** a pagamento: 1.000 crediti al mese
-  invece dei 300 del piano gratuito; ciclo dal 7 al 6; a zero il sito va in pausa;
+  invece dei 300 del piano gratuito; ciclo dal 7 al 6; 891 disponibili il 30/12/2026; a zero il sito va in pausa;
   saldo su app.netlify.com → team domenicograssa → Billing / Usage, non leggibile dal connettore): ogni pubblicazione su `main` ne costa 15, il traffico 20 per GB. Il 25/12/2026 ne
   erano già usati 236, di cui 195 per 13 pubblicazioni. Quindi: un solo push su `main` per
   gruppo di modifiche, provando prima sul ramo. Per ridurre il traffico i link usano
