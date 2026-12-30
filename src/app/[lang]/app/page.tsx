@@ -5,7 +5,7 @@ import InstallaApp from '@/components/pwa/InstallaApp'
 export const metadata = {
   title: 'App per smartphone e tablet — moesco',
   description:
-    'Installa moesco sul tuo telefono o tablet: eventi, sagre e concerti della provincia di Trapani sempre a portata di mano, anche senza connessione.',
+    'Installa moesco sul tuo telefono o tablet: eventi, sagre e concerti delle province di Trapani e Palermo sempre a portata di mano, anche senza connessione.',
   alternates: { canonical: 'https://www.moesco.it/app' },
 }
 

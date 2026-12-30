@@ -1,6 +1,6 @@
 # moesco — istruzioni per Claude Code
 
-Portale eventi e attività della provincia di Trapani (+ Palermo città): **www.moesco.it**.
+Portale eventi e attività delle province di Trapani e Palermo: **www.moesco.it**.
 **Zona coperta: provincia di Trapani e intera provincia di Palermo** (città e tutti i comuni,
 frazioni comprese). Decisione di Domenico del 30/12/2026, dopo un breve ritorno ai soli Trapani
 + Palermo città nello stesso giorno: i 37 eventi della provincia di Palermo sospesi quel giorno

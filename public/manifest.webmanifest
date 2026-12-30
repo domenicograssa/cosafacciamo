@@ -1,7 +1,7 @@
 {
-  "name": "moesco — eventi in provincia di Trapani",
+  "name": "moesco — eventi nelle province di Trapani e Palermo",
   "short_name": "moesco",
-  "description": "Scopri eventi, sagre, concerti ed esperienze in provincia di Trapani e dintorni.",
+  "description": "Scopri eventi, sagre, concerti ed esperienze nelle province di Trapani e Palermo.",
   "lang": "it",
   "dir": "ltr",
   "start_url": "/?fonte=app",

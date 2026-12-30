@@ -126,20 +126,20 @@ export default function HomepageClient({ eventiOggi, categorie, comuni, articoli
           <h1 className="text-4xl sm:text-6xl font-normal text-white leading-[1.1]">
             {eventiSettimana >= SOGLIA_NUMERO_EVENTI ? (
               lang === 'en' ? (
-                <>This week<br /><strong className="font-bold text-amber-400">{eventiSettimana} events</strong><br /><em className="italic text-3xl sm:text-5xl">around Trapani</em></>
+                <>This week<br /><strong className="font-bold text-amber-400">{eventiSettimana} events</strong><br /><em className="italic text-3xl sm:text-5xl">around Trapani and Palermo</em></>
               ) : (
-                <>Questa settimana<br /><strong className="font-bold text-amber-400">{eventiSettimana} eventi</strong><br /><em className="italic text-3xl sm:text-5xl">a Trapani e dintorni</em></>
+                <>Questa settimana<br /><strong className="font-bold text-amber-400">{eventiSettimana} eventi</strong><br /><em className="italic text-3xl sm:text-5xl">tra Trapani e Palermo</em></>
               )
             ) : (
               lang === 'en'
-                ? <><strong className="font-bold">Events</strong> and things to do <em className="italic">around Trapani</em></>
-                : <><strong className="font-bold">Eventi</strong> e cose da fare <em className="italic">a Trapani e dintorni</em></>
+                ? <><strong className="font-bold">Events</strong> and things to do <em className="italic">around Trapani and Palermo</em></>
+                : <><strong className="font-bold">Eventi</strong> e cose da fare <em className="italic">tra Trapani e Palermo</em></>
             )}
           </h1>
           <p className="mt-4 text-white/85 text-lg font-normal">
             {lang === 'en'
-              ? 'Festivals, concerts, theatre and shows near you, in Palermo too'
-              : 'Scopri sagre, concerti e spettacoli vicino a te, anche a Palermo'}
+              ? 'Festivals, concerts, theatre and shows across the two provinces'
+              : 'Scopri sagre, concerti e spettacoli nei comuni delle due province'}
           </p>
 
           <div className="mt-6">
@@ -198,7 +198,7 @@ export default function HomepageClient({ eventiOggi, categorie, comuni, articoli
             <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
               <div>
                 <h2 className="text-3xl sm:text-4xl font-semibold">
-                  <span aria-hidden="true">🎄 </span>{lang === 'en' ? 'Christmas around Trapani and in Palermo' : 'Natale in provincia di Trapani e a Palermo'}
+                  <span aria-hidden="true">🎄 </span>{lang === 'en' ? 'Christmas around Trapani and Palermo' : 'Natale nelle province di Trapani e Palermo'}
                 </h2>
                 <p className="text-amber-100/90 mt-1">
                   {lang === 'en'

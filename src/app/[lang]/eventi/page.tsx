@@ -9,11 +9,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const lang = await langDaParams(params)
   const isEn = lang === 'en'
   const title = isEn
-    ? 'Events around the province of Trapani'
-    : 'Eventi in provincia di Trapani e dintorni'
+    ? 'Events in the provinces of Trapani and Palermo'
+    : 'Eventi nelle province di Trapani e Palermo'
   const description = isEn
-    ? 'Find up-to-date events around the province of Trapani: concerts, festivals, shows, cinema, theatre and things to do in your free time.'
-    : 'Trova eventi aggiornati in provincia di Trapani e dintorni: concerti, sagre, festival, spettacoli, cinema, teatro e appuntamenti per il tempo libero.'
+    ? 'Find up-to-date events in the provinces of Trapani and Palermo: concerts, festivals, shows, cinema, theatre and things to do in your free time.'
+    : 'Trova eventi aggiornati nelle province di Trapani e Palermo: concerti, sagre, festival, spettacoli, cinema, teatro e appuntamenti per il tempo libero.'
   const url = isEn ? 'https://www.moesco.it/en/eventi' : 'https://www.moesco.it/eventi'
 
   return {

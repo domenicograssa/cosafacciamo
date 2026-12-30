@@ -11,11 +11,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return lang === 'en'
     ? {
         title: 'Experiences — moesco',
-        description: 'Snorkeling, cooking classes, boat trips, excursions: experiences to live in and around the province of Trapani.',
+        description: 'Snorkeling, cooking classes, boat trips, excursions: experiences to live in the provinces of Trapani and Palermo.',
       }
     : {
         title: 'Esperienze — moesco',
-        description: 'Snorkeling, corsi di cucina, giri in barca, escursioni: le esperienze da vivere nella provincia di Trapani e dintorni.',
+        description: 'Snorkeling, corsi di cucina, giri in barca, escursioni: le esperienze da vivere nelle province di Trapani e Palermo.',
       }
 }
 

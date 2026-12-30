@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: Props) {
     ? `Discover events, festivals, concerts and things to do in ${nodo.nome}.`
     : slug === 'palermo'
     ? `Scopri eventi, sagre, concerti e cose da fare a Palermo.`
-    : `Scopri eventi, sagre, concerti e cose da fare a ${nodo.nome}, in provincia di Trapani.`
+    : `Scopri eventi, sagre, concerti e cose da fare a ${nodo.nome}, in provincia di ${nodo.path.startsWith('/sicilia/trapani/') ? 'Trapani' : 'Palermo'}.`
   const title = isEn ? `Events in ${nodo.nome}` : `Eventi a ${nodo.nome}`
   return {
     title,

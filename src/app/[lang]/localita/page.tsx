@@ -7,16 +7,22 @@ import { localizzaPath } from '@/lib/i18n/lang-header'
 
 export const revalidate = 21600 // 6 ore (risparmio CPU Vercel)
 
-export const metadata = {
-  title: 'Comuni della provincia di Trapani e dintorni',
-  description: 'Esplora eventi, sagre e cose da fare nei comuni della provincia di Trapani e dintorni: Alcamo, Marsala, San Vito Lo Capo, Castellammare del Golfo, Palermo e altri.',
-  alternates: { canonical: 'https://www.moesco.it/localita' },
-  openGraph: {
-    title: 'Comuni della provincia di Trapani e dintorni — Moesco',
-    description: 'Esplora eventi, sagre e cose da fare nei comuni della provincia di Trapani e dintorni.',
-    url: 'https://www.moesco.it/localita',
-    type: 'website',
-  },
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const isEn = (await langDaParams(params)) === 'en'
+  const title = isEn ? 'Towns in the provinces of Trapani and Palermo' : 'Comuni delle province di Trapani e Palermo'
+  const description = isEn
+    ? 'Explore events, festivals and things to do in the towns of the provinces of Trapani and Palermo: Alcamo, Marsala, San Vito Lo Capo, Castellammare del Golfo, Palermo, Cefalù, Bagheria and more.'
+    : 'Esplora eventi, sagre e cose da fare nei comuni delle province di Trapani e Palermo: Alcamo, Marsala, San Vito Lo Capo, Castellammare del Golfo, Palermo, Cefalù, Bagheria e altri.'
+  const url = isEn ? 'https://www.moesco.it/en/localita' : 'https://www.moesco.it/localita'
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: url,
+      languages: { 'it': 'https://www.moesco.it/localita', 'en': 'https://www.moesco.it/en/localita' },
+    },
+    openGraph: { title: `${title} — Moesco`, description, url, type: 'website' },
+  }
 }
 
 export default async function LocalitaIndexPage({ params }: { params: Promise<{ lang: string }> }) {
@@ -28,9 +34,11 @@ export default async function LocalitaIndexPage({ params }: { params: Promise<{ 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
 
-      <h1 className="text-2xl font-bold text-gray-900">Località</h1>
+      <h1 className="text-2xl font-bold text-gray-900">{lang === 'en' ? 'Places' : 'Località'}</h1>
       <p className="text-sm text-gray-500 mt-1 mb-8">
-        Esplora eventi e attività nei {comuni.length} comuni della provincia di Trapani e dintorni.
+        {lang === 'en'
+          ? `Explore events and activities in ${comuni.length} towns across the provinces of Trapani and Palermo.`
+          : `Esplora eventi e attività in ${comuni.length} comuni delle province di Trapani e Palermo.`}
       </p>
 
       {/* Comuni con foto */}

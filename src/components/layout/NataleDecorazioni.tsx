@@ -37,8 +37,8 @@ export function StrisciaNatale({ lang }: { lang: Lang }) {
         </span>
         <span className="hidden sm:inline text-white/90">
           {en
-            ? 'Christmas and New Year around Trapani and in Palermo'
-            : 'Natale e Capodanno in provincia di Trapani e a Palermo'}
+            ? 'Christmas and New Year around Trapani and Palermo'
+            : 'Natale e Capodanno nelle province di Trapani e Palermo'}
         </span>
         <a
           href={localizzaPath('/eventi?q=natale', lang)}
@@ -85,7 +85,7 @@ export function AuguriNatale({ lang }: { lang: Lang }) {
         <span aria-hidden="true">🎄 </span>{en ? 'Merry Christmas and Happy New Year from moesco' : 'Buon Natale e felice anno nuovo da moesco'}<span aria-hidden="true"> ✨</span>
       </p>
       <p className="text-sm text-amber-100/90 mt-1">
-        {en ? 'See you at the events of the holidays, around Trapani and in Palermo.' : 'Ci vediamo agli eventi delle feste, in provincia di Trapani e a Palermo.'}
+        {en ? 'See you at the events of the holidays, around Trapani and Palermo.' : 'Ci vediamo agli eventi delle feste, nelle province di Trapani e Palermo.'}
       </p>
     </div>
   )

@@ -4,7 +4,7 @@ import { localizzaPath } from '@/lib/i18n/lang-header'
 
 export const metadata = {
   title: 'Per organizzatori — moesco',
-  description: 'Pubblica gratuitamente i tuoi eventi sul portale moesco e raggiungi il pubblico della provincia di Trapani e dintorni.',
+  description: 'Pubblica gratuitamente i tuoi eventi sul portale moesco e raggiungi il pubblico delle province di Trapani e Palermo.',
 }
 
 const PASSI = [
@@ -39,14 +39,14 @@ export default async function OrganizzatoriPage({ params }: { params: Promise<{ 
       <div className="text-center max-w-2xl mx-auto">
         <p className="text-sm font-bold text-amber-600 uppercase tracking-wide">Per organizzatori</p>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mt-2 leading-tight">
-          Fai conoscere i tuoi eventi in provincia di Trapani e dintorni
+          Fai conoscere i tuoi eventi nelle province di Trapani e Palermo
         </h1>
         <p className="text-gray-600 mt-4 leading-relaxed">
           Associazioni, enti, pro loco, attività commerciali e organizzatori:
           pubblicare su <strong>moesco</strong> è <strong>gratuito</strong>.
           Puoi proporre <strong>eventi</strong> con una data precisa oppure{' '}
           <strong>esperienze</strong> continuative — snorkeling, corsi di cucina,
-          giri in barca, escursioni — e raggiungere chi cerca cosa fare nei comuni della provincia di Trapani e dintorni.
+          giri in barca, escursioni — e raggiungere chi cerca cosa fare nei comuni delle province di Trapani e Palermo.
         </p>
       </div>
 

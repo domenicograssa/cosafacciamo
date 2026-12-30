@@ -13,7 +13,7 @@ export const strings = {
     },
     home: {
       hero: 'che facciamo oggi?',
-      subtitle: 'Scopri eventi, esperienze e attività in provincia di Trapani e dintorni',
+      subtitle: 'Scopri eventi, esperienze e attività nelle province di Trapani e Palermo',
       cta: 'Scopri gli eventi',
       ctaActivities: 'Cosa fare',
       upcoming: 'Prossimi eventi',
@@ -72,7 +72,7 @@ export const strings = {
     },
     publish: {
       title: 'Pubblica il tuo evento',
-      subtitle: 'Raggiungi migliaia di persone nel territorio di Trapani e dintorni',
+      subtitle: 'Raggiungi migliaia di persone nelle province di Trapani e Palermo',
     },
     cookie: {
       title: 'Utilizziamo i cookie 🍪',
@@ -179,7 +179,7 @@ export const strings = {
     },
     home: {
       hero: 'what shall we do today?',
-      subtitle: 'Discover events, experiences and activities in and around the province of Trapani',
+      subtitle: 'Discover events, experiences and activities in the provinces of Trapani and Palermo',
       cta: 'Explore events',
       ctaActivities: 'What to do',
       upcoming: 'Upcoming events',
@@ -238,7 +238,7 @@ export const strings = {
     },
     publish: {
       title: 'Publish your event',
-      subtitle: 'Reach thousands of people in and around the Trapani area',
+      subtitle: 'Reach thousands of people in the provinces of Trapani and Palermo',
     },
     cookie: {
       title: 'We use cookies 🍪',

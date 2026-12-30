@@ -53,13 +53,13 @@ export function metadataSito(lang: Lang): Metadata {
     metadataBase: new URL('https://www.moesco.it'),
     title: {
       default: isEn
-        ? 'Moesco — Events, festivals and things to do around Trapani, Sicily'
-        : 'Moesco — Eventi, sagre e cose da fare in provincia di Trapani e dintorni',
+        ? 'Moesco — Events and things to do in Trapani and Palermo, Sicily'
+        : 'Moesco — Eventi e sagre nelle province di Trapani e Palermo',
       template: '%s | Moesco',
     },
     description: isEn
-      ? 'Discover events, festivals, concerts, theatre, markets and things to do around the province of Trapani, Sicily.'
-      : 'Scopri eventi, sagre, concerti, festival, teatro, mercatini e cose da fare in provincia di Trapani e dintorni.',
+      ? 'Discover events, festivals, concerts, theatre, markets and things to do across the provinces of Trapani and Palermo, Sicily.'
+      : 'Scopri eventi, sagre, concerti, festival, teatro, mercatini e cose da fare nelle province di Trapani e Palermo.',
     alternates: {
       languages: {
         'it': 'https://www.moesco.it',
