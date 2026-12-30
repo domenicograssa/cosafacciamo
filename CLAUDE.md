@@ -1,11 +1,11 @@
 # moesco — istruzioni per Claude Code
 
 Portale eventi e attività della provincia di Trapani (+ Palermo città): **www.moesco.it**.
-**Zona coperta: solo i 26 comuni della provincia di Trapani + la città di Palermo** (frazioni
-comprese, es. Mondello). Il 30/12/2026 Domenico ha confermato di tenere l'impronta trapanese:
-37 eventi di altri paesi della provincia di Palermo (Bagheria, Cefalù, Castelbuono, Termini
-Imerese, Terrasini, Petralie…), aggiunti in dicembre, sono stati messi `sospeso` (recuperabili,
-nota «Fuori zona»). Non inserire eventi fuori zona; la priorità di ricerche e locandine va al Trapanese.
+**Zona coperta: provincia di Trapani e intera provincia di Palermo** (città e tutti i comuni,
+frazioni comprese). Decisione di Domenico del 30/12/2026, dopo un breve ritorno ai soli Trapani
++ Palermo città nello stesso giorno: i 37 eventi della provincia di Palermo sospesi quel giorno
+sono di nuovo `approvato`. La ricerca automatica (`rotazione.ts`) copre ancora solo i 26 comuni
+trapanesi + Palermo città: gli altri comuni palermitani si inseriscono a mano o da fonti mandate da Domenico.
 Proprietario: Domenico Grassa. Questo file raccoglie il contesto e le regole imparate
 sul campo fino al 30/9/2026 (prima il lavoro si faceva con Cowork). Tienilo aggiornato
 quando una decisione o una lezione nuova vale anche per le sessioni future.
