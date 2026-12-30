@@ -4,8 +4,8 @@ Portale eventi e attività della provincia di Trapani (+ Palermo città): **www.
 **Zona coperta: provincia di Trapani e intera provincia di Palermo** (città e tutti i comuni,
 frazioni comprese). Decisione di Domenico del 30/12/2026, dopo un breve ritorno ai soli Trapani
 + Palermo città nello stesso giorno: i 37 eventi della provincia di Palermo sospesi quel giorno
-sono di nuovo `approvato`. La ricerca automatica (`rotazione.ts`) copre ancora solo i 26 comuni
-trapanesi + Palermo città: gli altri comuni palermitani si inseriscono a mano o da fonti mandate da Domenico.
+sono di nuovo `approvato`. Dal 30/12/2026 la ricerca automatica copre anche gli altri 81 comuni palermitani
+(`GRUPPI_PROVINCIA_PALERMO` in `rotazione.ts`, turistici in testa; nodi `geo_nodi` creati quel giorno).
 Proprietario: Domenico Grassa. Questo file raccoglie il contesto e le regole imparate
 sul campo fino al 30/9/2026 (prima il lavoro si faceva con Cowork). Tienilo aggiornato
 quando una decisione o una lezione nuova vale anche per le sessioni future.
@@ -207,8 +207,8 @@ Sostituisce il vecchio task pianificato di Cowork. File:
 `netlify/functions/ricerca-eventi-{cron,background}.mts`, `src/lib/ricerca-eventi/esegui.ts`
 (la logica) e `{rotazione,gemini,claude}.ts` nella stessa cartella.
 
-- **Quando**: `ricerca-eventi-cron` (funzione pianificata, max 30 s) lun/mer/ven, 6 slot orari
-  (04–09 UTC), avvia `ricerca-eventi-background` (max 15 minuti), un comune per chiamata.
+- **Quando**: `ricerca-eventi-cron` (funzione pianificata, max 30 s) lun/mer/ven, 12 slot orari
+  (04–09 UTC Trapani + Palermo città, 10–15 UTC resto della provincia di Palermo in 14 gruppi da 6), avvia `ricerca-eventi-background` (max 15 minuti), un comune per chiamata.
   Il codice usato da queste funzioni non può importare `next/*`. Il `matcher` di
   `src/middleware.ts` deve escludere `/.netlify/`, altrimenti le funzioni danno 404 (25/12/2026). Rotazione di 26 comuni in 5 gruppi:
   `indice_gruppo = ((settimana_ISO − 1) × 3 + run) % 5`, con run lun=0, mer=1, ven=2.

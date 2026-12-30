@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { cercaLocandina, caricaLocandina } from './locandina'
 import { inserisciCandidati, slugify, type EventoCandidato } from '@/lib/eventi-proposti'
-import { GRUPPI, TUTTI_I_COMUNI, gruppoDiOggi, oggiRoma, type Comune } from './rotazione'
+import { GRUPPI, GRUPPI_PROVINCIA_PALERMO, TUTTI_I_COMUNI, gruppoDiOggi, gruppoPalermoDiOggi, oggiRoma, type Comune } from './rotazione'
 import { cercaEventiConClaude } from './claude'
 import { cercaEventiConGemini } from './gemini'
 import { paroleTitolo, similarita } from './similarita'
@@ -137,13 +137,16 @@ export async function eseguiRicerca(
     comune = TUTTI_I_COMUNI.find(c => c.slug === slugForzato)
     if (!comune) return { status: 400, corpo: { ok: false, errore: `Comune "${slugForzato}" non in rotazione.` } }
   } else {
+    // Slot 0-5: provincia di Trapani + Palermo città; slot 6-11: resto della provincia di Palermo.
+    slot = Number(params.get('slot') ?? '0')
+    const palermitano = slot >= 6
+    const elenco = palermitano ? GRUPPI_PROVINCIA_PALERMO : GRUPPI
     const gruppoParam = params.get('gruppo')
-    gruppo = gruppoParam != null ? Number(gruppoParam) : gruppoDiOggi()
-    if (!Number.isInteger(gruppo) || gruppo < 0 || gruppo >= GRUPPI.length) {
+    gruppo = gruppoParam != null ? Number(gruppoParam) : (palermitano ? gruppoPalermoDiOggi() : gruppoDiOggi())
+    if (!Number.isInteger(gruppo) || gruppo < 0 || gruppo >= elenco.length) {
       return { status: 400, corpo: { ok: false, errore: 'Parametro gruppo non valido.' } }
     }
-    slot = Number(params.get('slot') ?? '0')
-    comune = GRUPPI[gruppo][slot]
+    comune = elenco[gruppo][palermitano ? slot - 6 : slot]
     if (!comune) {
       // Il gruppo di oggi ha meno comuni di questo slot: niente da fare,
       // ma si registra comunque che il cron è passato.
