@@ -1,5 +1,8 @@
 import type { EventoCandidato } from '@/lib/eventi-proposti'
-import type { Comune } from './rotazione'
+import { GRUPPI_PROVINCIA_PALERMO, type Comune } from './rotazione'
+
+const inProvinciaDiPalermo = (slug: string) =>
+  slug === 'palermo' || GRUPPI_PROVINCIA_PALERMO.flat().some(c => c.slug === slug)
 
 // Chiamata all'API di Anthropic (Messages API) con lo strumento server-side di
 // ricerca web: Claude cerca gli eventi di UN comune e restituisce un JSON di
@@ -90,7 +93,7 @@ export function promptUtente(ctx: ContestoRicerca): string {
     ? ctx.eventiEsistenti.map(e => `- ${e.data}: ${e.titolo}`).join('\n')
     : '(nessuno)'
   const categorie = ctx.categorie.map(c => `${c.slug} (${c.nome})`).join(', ')
-  return `Oggi è ${ctx.oggiIso}. Cerca eventi nel comune di ${ctx.comune.nome} (provincia di ${ctx.comune.slug === 'palermo' ? 'Palermo' : 'Trapani'}, Sicilia) che iniziano tra il ${ctx.oggiIso} e il ${ctx.fineFinestraIso}.
+  return `Oggi è ${ctx.oggiIso}. Cerca eventi nel comune di ${ctx.comune.nome} (provincia di ${inProvinciaDiPalermo(ctx.comune.slug) ? 'Palermo' : 'Trapani'}, Sicilia) che iniziano tra il ${ctx.oggiIso} e il ${ctx.fineFinestraIso}.
 
 Eventi GIÀ presenti sul portale per questo comune (qualunque stato): non riproporli, nemmeno con titolo leggermente diverso.
 ${esistenti}
